@@ -4,14 +4,13 @@
  * Importa y ordena todos los componentes de la landing
  */
 import Layout from '../layouts/Layout.astro';
-import Hero from '../components/Hero.astro';
+import SplitHome from '../components/SplitHome.astro';
 import Intro from '../components/Intro.astro';
 import About from '../components/About.astro';
 import Services from '../components/Services.astro';
 import StudioNordelta from '../components/StudioNordelta.astro';
 import Contact from '../components/Contact.astro';
 import Footer from '../components/Footer.astro';
-import FlashDayPopup from '../components/FlashDayPopup.astro';
 ---
 
 <Layout 
@@ -19,12 +18,11 @@ import FlashDayPopup from '../components/FlashDayPopup.astro';
 	description="Estudio creativo en Buenos Aires especializado en fotografía de moda, video para marcas, estilismo y dirección creativa. Producciones visuales que comunican identidad y potencian tu marca."
 	keywords="fotografía de moda buenos aires, video para marcas, estilismo moda, producción editorial, estudio fotográfico nordelta, polas modelos, fotografía producto, contenido visual marcas argentina"
 >
-	<Hero />
+	<SplitHome />
 	<Intro />
 	<About />
 	<Services />
 	<StudioNordelta />
 	<Contact />
 	<Footer />
-<FlashDayPopup />
 </Layout>

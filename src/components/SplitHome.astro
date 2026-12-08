@@ -1,0 +1,392 @@
+---
+/**
+ * Portada con pantalla dividida + cotizadores (Flash Day y Produ personalizada)
+ *
+ * PARA EDITAR FECHAS, PRECIOS O TEXTOS: buscá el bloque "CONFIG" en el <script> de abajo.
+ * Las fotos están en /public/split/.
+ */
+import settings from '../data/settings.json';
+const numero = (settings.contact.whatsapp || '').replace(/[^\d]/g, '');
+---
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+<section id="hero" class="cs">
+  <div class="cs-split">
+    <button type="button" class="cs-half" data-open="flash" aria-label="Flash Day: cotizá en 5 pasos">
+      <img class="cs-base cs-zoom-fd" src="/split/home-fd.jpg" alt="Modelo con camisa a cuadros rojos en el estudio de Ciava" />
+      <span class="cs-shade" aria-hidden="true"></span>
+      <span class="cs-txt">
+        <span class="cs-kicker">Formato express</span>
+        <span class="cs-title">Flash Day</span>
+        <span class="cs-desc">Poca inversión. Un estudio, una modelo, varias marcas. Desde $50.000 por look.</span>
+        <span class="cs-link">Cotizá en 5 pasos →</span>
+      </span>
+    </button>
+    <span class="cs-divider" aria-hidden="true"></span>
+    <button type="button" class="cs-half" data-open="produ" aria-label="Produ personalizada: armá tu produ">
+      <img class="cs-base cs-zoom-pr" src="/split/home-produ.jpg" alt="Dos modelos en una producción de Ciava al aire libre" />
+      <span class="cs-shade" aria-hidden="true"></span>
+      <span class="cs-txt">
+        <span class="cs-kicker">Producción a medida</span>
+        <span class="cs-title">Produ<span class="cs-title-sm">Personalizada</span></span>
+        <span class="cs-desc">Para tu marca, de cero. Concepto, estilismo, modelo, foto y video.</span>
+        <span class="cs-link">Armar mi produ →</span>
+      </span>
+    </button>
+  </div>
+  <a href="/personalizada" class="cs-models">¿Sos modelo o buscás fotos personales?</a>
+  <div class="cs-intro" id="cs-intro" aria-hidden="true">
+    <p class="cs-intro-t">¿Por dónde querés empezar?</p>
+    <p class="cs-intro-s">Elegí cómo querés trabajar con nosotras</p>
+  </div>
+</section>
+
+<div class="cs-flow" id="cs-flow" hidden>
+  <div class="cs-photo">
+    <div class="cs-stack cs-stack-d" id="cs-stack-d"></div>
+    <div class="cs-stack cs-stack-m" id="cs-stack-m"></div>
+  </div>
+  <button type="button" class="cs-close" id="cs-close" aria-label="Cerrar cotizador">✕</button>
+  <div class="cs-panel">
+    <div class="cs-head">
+      <span class="cs-step-label" id="cs-step-label"></span>
+      <div class="cs-bar"><div class="cs-bar-fill" id="cs-bar"></div></div>
+    </div>
+    <div class="cs-body" id="cs-body"></div>
+  </div>
+  <div class="cs-nav">
+    <button type="button" class="cs-back" id="cs-back">← Atrás</button>
+    <button type="button" class="cs-next" id="cs-next">Siguiente →</button>
+    <a class="cs-next cs-cta" id="cs-cta" href="#" target="_blank" rel="noopener" hidden></a>
+  </div>
+  <div class="cs-modal" id="cs-modal" hidden></div>
+</div>
+
+<style is:global>
+  .cs, .cs-flow { font-family: 'Manrope', system-ui, sans-serif; color: #fff; }
+  .cs { position: relative; margin-top: 76px; height: calc(100svh - 76px); min-height: 560px; background: #0a0a0a; overflow: hidden; }
+  @media (min-width: 768px) { .cs { margin-top: 92px; height: calc(100vh - 92px); } }
+  .cs-split { display: flex; flex-direction: column; width: 100%; height: 100%; }
+  @media (min-width: 900px) { .cs-split { flex-direction: row; } }
+  .cs-half { position: relative; flex: 1 1 0; overflow: hidden; border: 0; padding: 0; margin: 0; background: #0a0a0a; color: #fff; text-align: left; cursor: pointer; font: inherit; min-height: 0; }
+  .cs-divider { flex: none; height: 1px; background: rgba(255,255,255,.25); }
+  @media (min-width: 900px) { .cs-divider { width: 1px; height: auto; } }
+  .cs .cs-base { position: absolute; top: 0; left: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; opacity: .85; transform: scale(1); will-change: transform, opacity; transition: transform 2.2s cubic-bezier(.25,.46,.45,.94), opacity .6s ease; }
+  .cs .cs-zoom-fd { left: -26%; width: 130%; height: 130%; object-position: 65% 12%; }
+  .cs .cs-zoom-pr { object-position: center 26%; }
+  @media (min-width: 900px) {
+    .cs .cs-base { opacity: .6; }
+    .cs .cs-zoom-fd { left: -28%; object-position: 70% 15%; }
+    .cs .cs-zoom-pr { top: -6%; left: -12%; width: 125%; height: 125%; object-position: center 28%; }
+    .cs-split:hover .cs-base { opacity: .35; }
+    .cs-split .cs-half:hover .cs-base { opacity: 1; transform: scale(1.05); }
+  }
+  .cs-shade { position: absolute; inset: 0; background: linear-gradient(to top, rgba(10,10,10,.75) 0%, rgba(10,10,10,.15) 55%, rgba(10,10,10,0) 100%); }
+  .cs-txt { position: absolute; left: 24px; right: 24px; bottom: 22px; display: flex; flex-direction: column; gap: 8px; }
+  .cs-half + .cs-divider + .cs-half .cs-txt { bottom: 60px; }
+  @media (min-width: 900px) { .cs-txt, .cs-half + .cs-divider + .cs-half .cs-txt { left: 48px; right: auto; width: min(520px, calc(100% - 96px)); bottom: 110px; gap: 16px; } }
+  .cs-kicker { font-size: 11px; letter-spacing: .12em; font-weight: 500; text-transform: uppercase; }
+  .cs-title { font-weight: 700; font-size: 38px; line-height: 1; letter-spacing: -.02em; text-transform: uppercase; }
+  .cs-title-sm { display: block; font-size: .75em; margin-top: 4px; }
+  .cs-desc { font-size: 14px; line-height: 1.45; letter-spacing: .04em; font-weight: 500; text-transform: uppercase; color: #e5e5e5; }
+  .cs-link { font-size: 12px; letter-spacing: .1em; font-weight: 500; text-transform: uppercase; border-bottom: 1px solid #fff; align-self: flex-start; padding-bottom: 3px; }
+  @media (min-width: 900px) {
+    .cs-kicker { font-size: 12px; }
+    .cs-title { font-size: 64px; }
+    .cs-desc { font-size: 16px; line-height: 1.55; max-width: 440px; }
+    .cs-link { font-size: 13px; padding-bottom: 4px; margin-top: 8px; }
+  }
+  .cs-models { position: absolute; left: 0; right: 0; bottom: 22px; z-index: 3; text-align: center; font-size: 13px; color: #fff; text-decoration: underline; text-underline-offset: 4px; }
+  @media (min-width: 900px) { .cs-models { bottom: 36px; font-size: 14px; } }
+  @keyframes cs-intro { 0% { opacity: 0 } 12% { opacity: 1 } 72% { opacity: 1 } 100% { opacity: 0 } }
+  .cs-intro { position: absolute; inset: 0; z-index: 5; background: rgba(10,10,10,.82); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 12px; text-align: center; padding: 32px; pointer-events: none; animation: cs-intro 3.4s ease forwards; }
+  .cs-intro.cs-done { display: none; }
+  .cs-intro-t { margin: 0; font-weight: 700; font-size: 32px; line-height: 1.1; letter-spacing: -.02em; text-transform: uppercase; }
+  .cs-intro-s { margin: 0; font-size: 13px; letter-spacing: .08em; font-weight: 500; text-transform: uppercase; color: #d9d9d9; }
+  @media (min-width: 900px) { .cs-intro-t { font-size: 56px; } .cs-intro-s { font-size: 16px; } }
+
+  /* Cotizador */
+  .cs-flow { position: fixed; inset: 0; z-index: 9500; background: #0a0a0a; display: flex; flex-direction: column; }
+  .cs-flow[hidden] { display: none; }
+  .cs-photo { position: relative; flex: 0 0 250px; overflow: hidden; }
+  .cs-stack { position: absolute; inset: 0; animation: cs-fade 1.2s ease both; }
+  .cs-stack img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; opacity: 0; z-index: 0; }
+  .cs-stack img.is-prev { opacity: 1; z-index: 1; }
+  .cs-stack img.is-cur { opacity: 1; z-index: 2; transition: opacity 1.2s ease; }
+  .cs-stack-d { display: none; }
+  @keyframes cs-fade { from { opacity: 0 } to { opacity: 1 } }
+  .cs-panel { position: relative; flex: 1 1 auto; overflow-y: auto; padding: 24px 22px 120px; display: flex; flex-direction: column; gap: 22px; }
+  .cs-close { position: absolute; top: 14px; right: 14px; width: 40px; height: 40px; border-radius: 20px; border: 1px solid rgba(255,255,255,.5); background: rgba(10,10,10,.55); color: #fff; font-size: 16px; cursor: pointer; z-index: 3; }
+  .cs-head { display: flex; flex-direction: column; gap: 12px; }
+  .cs-step-label { font-size: 12px; letter-spacing: .12em; font-weight: 500; text-transform: uppercase; color: #bdbdbd; }
+  .cs-bar { height: 2px; background: rgba(255,255,255,.15); }
+  .cs-bar-fill { height: 2px; background: #fff; transition: width .4s ease; }
+  .cs-body { display: flex; flex-direction: column; gap: 20px; }
+  .cs-body h2, .cs-modal h3, .cs-body h3 { font-family: 'Manrope', system-ui, sans-serif !important; font-weight: 700 !important; margin: 0; letter-spacing: -.02em; text-transform: uppercase; color: #fff; }
+  .cs-body h2 { font-size: 28px; line-height: 1.15; }
+  .cs-body h3 { font-size: 20px; letter-spacing: -.01em; }
+  .cs-body p { margin: 0; }
+  .cs-muted { color: #bdbdbd; font-size: 15px; line-height: 1.5; }
+  .cs-pills { display: flex; gap: 10px; flex-wrap: wrap; }
+  .cs-pill { padding: 13px 20px; border-radius: 999px; border: 1px solid rgba(255,255,255,.35); background: none; color: #fff; font: 500 15px 'Manrope', sans-serif; cursor: pointer; text-align: left; transition: all .2s ease; }
+  .cs-pill:hover { border-color: #fff; }
+  .cs-pill.on { background: #fff; color: #0a0a0a; border-color: #fff; }
+  .cs-stepper { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  .cs-round { width: 48px; height: 48px; border-radius: 24px; border: 1px solid rgba(255,255,255,.35); background: none; color: #fff; font-size: 22px; cursor: pointer; flex: none; }
+  .cs-round.sm { width: 44px; height: 44px; font-size: 20px; }
+  .cs-num { font-weight: 700; font-size: 44px; min-width: 52px; text-align: center; }
+  .cs-num.sm { font-size: 30px; min-width: 36px; }
+  @keyframes cs-pop { 0% { opacity: 0; transform: translateY(6px) scale(.96) } 100% { opacity: 1; transform: none } }
+  .cs-bubble { padding: 11px 16px; border-radius: 20px 20px 20px 4px; background: #F6E7B4; color: #2b2410; font-size: 15px; line-height: 1.35; font-weight: 600; box-shadow: 0 6px 20px rgba(246,231,180,.18); animation: cs-pop .5s ease both; }
+  .cs-dates { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; max-width: 520px; }
+  .cs-date { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 18px 10px; border-radius: 18px; border: 1px solid rgba(255,255,255,.35); background: none; color: #fff; font-family: 'Manrope', sans-serif; text-align: center; cursor: pointer; }
+  .cs-date.on { background: #fff; color: #0a0a0a; border-color: #fff; }
+  .cs-date img { width: 96px; height: 96px; border-radius: 48px; object-fit: cover; object-position: center 30%; max-width: none; }
+  .cs-date-d { font-size: 17px; font-weight: 700; line-height: 1.25; }
+  .cs-date-s { font-size: 13px; opacity: .75; }
+  .cs-date-c { font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; padding: 6px 12px; border-radius: 999px; border: 1px solid currentColor; }
+  .cs-date-x { font-size: 13px; font-weight: 500; }
+  .cs-textlink { align-self: flex-start; background: none; border: 0; padding: 4px 0; color: #fff; font: 15px 'Manrope', sans-serif; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; text-align: left; }
+  .cs-sep { display: flex; flex-direction: column; gap: 14px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.15); }
+  .cs-ghost { background: none; border: 1px solid rgba(255,255,255,.5); color: #fff; border-radius: 999px; padding: 10px 18px; font: 600 13px 'Manrope', sans-serif; letter-spacing: .08em; text-transform: uppercase; cursor: pointer; }
+  .cs-field { display: flex; flex-direction: column; gap: 8px; max-width: 520px; }
+  .cs-label { font-size: 12px; letter-spacing: .12em; font-weight: 600; text-transform: uppercase; color: #bdbdbd; }
+  .cs-input { width: 100%; box-sizing: border-box; padding: 15px 16px; border-radius: 12px; border: 1px solid rgba(255,255,255,.3); background: #141414; color: #fff; font: 16px 'Manrope', sans-serif; }
+  .cs-rows { display: flex; flex-direction: column; border-top: 1px solid rgba(255,255,255,.15); }
+  .cs-row { display: flex; justify-content: space-between; gap: 24px; padding: 11px 0; border-bottom: 1px solid rgba(255,255,255,.15); font-size: 15px; }
+  .cs-row span:first-child { color: #bdbdbd; }
+  .cs-row span:last-child { text-align: right; }
+  .cs-total { display: flex; justify-content: space-between; padding-top: 14px; font-size: 22px; }
+  .cs-boxes { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .cs-box { padding: 16px 18px; border-radius: 14px; background: #161616; display: flex; flex-direction: column; gap: 6px; font-size: 14px; line-height: 1.45; color: #d9d9d9; }
+  .cs-yellow { padding: 14px 18px; border-radius: 14px; background: #F6E7B4; color: #2b2410; font-size: 14px; line-height: 1.45; }
+  .cs-nav { position: fixed; left: 0; right: 0; bottom: 0; z-index: 9501; display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 14px 22px 22px; background: linear-gradient(to top, #0a0a0a 70%, rgba(10,10,10,0)); }
+  .cs-back { background: none; border: 0; color: #bdbdbd; font: 14px 'Manrope', sans-serif; letter-spacing: .12em; text-transform: uppercase; cursor: pointer; padding: 12px 0; }
+  .cs-next { background: #fff; color: #0a0a0a; border: 0; border-radius: 999px; padding: 15px 26px; font: 600 13px 'Manrope', sans-serif; letter-spacing: .1em; text-transform: uppercase; cursor: pointer; text-decoration: none; text-align: center; }
+  .cs-next[hidden] { display: none; }
+  .cs-modal { position: fixed; inset: 0; z-index: 9600; background: rgba(0,0,0,.6); display: flex; align-items: center; justify-content: center; padding: 14px; }
+  .cs-modal[hidden] { display: none; }
+  .cs-dialog { position: relative; width: 640px; max-width: 100%; max-height: 92vh; overflow-y: auto; background: #141414; border: 1px solid rgba(255,255,255,.12); border-radius: 20px; padding: 20px; display: flex; flex-direction: column; gap: 16px; }
+  .cs-dialog.sm { width: 460px; }
+  .cs-dialog-h { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; }
+  .cs-modal h3 { font-size: 20px; line-height: 1.2; }
+  .cs-reels { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+  .cs-reels video { width: 100%; aspect-ratio: 9 / 16; border-radius: 14px; background: #1c1c1c; object-fit: cover; }
+  @media (min-width: 900px) {
+    .cs-flow { flex-direction: row; }
+    .cs-photo { flex: 0 0 38%; }
+    .cs-stack-d { display: block; }
+    .cs-stack-m { display: none; }
+    .cs-panel { padding: 110px 96px 120px; gap: 28px; max-width: 860px; justify-content: safe center; }
+    .cs-close { top: 28px; right: 28px; }
+    .cs-body { gap: 26px; }
+    .cs-body h2 { font-size: 44px; line-height: 1.1; }
+    .cs-body h3 { font-size: 24px; }
+    .cs-num { font-size: 56px; }
+    .cs-round { width: 52px; height: 52px; }
+    .cs-dates { gap: 16px; }
+    .cs-date { padding: 24px 16px; gap: 10px; }
+    .cs-date img { width: 112px; height: 112px; border-radius: 56px; }
+    .cs-boxes { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .cs-nav { left: 38%; padding: 20px 96px 28px; max-width: 860px; box-sizing: border-box; }
+    .cs-next { padding: 16px 32px; font-size: 14px; }
+    .cs-reels { gap: 14px; }
+    .cs-dialog { padding: 28px; }
+  }
+</style>
+
+<script is:inline define:vars={{ numero }}>
+(function () {
+  /* ================= CONFIG ================= */
+  var FECHAS = [
+    { id: 'd1', fecha: 'Viernes 11/12', entrega: 'jueves 10/12', modelo: 'Vicky', locacion: 'Estudio', cupos: 'Quedan 2 cupos', deco: true, foto: '/split/modelo-vicky.jpg' },
+    { id: 'd2', fecha: 'Martes 22/12', entrega: 'lunes 21/12', modelo: 'Sofi', locacion: 'Estudio', cupos: 'Quedan 5 cupos', deco: true, foto: '/split/modelo-sofi.jpg' }
+  ];
+  var PRECIO = { foto: 50000, video: 60000, fotoVolumen: 40000, videoVolumen: 50000, volumenDesde: 8, reel: 45000, sena: 0.3, produDesde: '$300.000' };
+  var DIRECCION = 'Barrio Alisos, Nordelta';
+  var FOTOS = {
+    flash: { d: [['fd-1', 'center 18%'], ['fd-2', '70% 10%'], ['fd-3', 'center 18%'], ['fd-4', 'center 22%'], ['fd-5', 'center 30%']],
+             m: [['fd-m1', 'center 40%'], ['fd-m2', 'center 50%'], ['fd-m3', 'center 40%'], ['fd-m4', 'center 40%'], ['fd-m5', 'center 40%']] },
+    produ: { d: [['pr-1', 'center 18%'], ['pr-2', 'center 100%'], ['pr-3', 'center 30%'], ['pr-4', 'center 22%']],
+             m: [['pr-m1', 'center 25%'], ['pr-m2', 'center 40%'], ['pr-m3', '30% 20%'], ['pr-m4', 'center 35%']] }
+  };
+  /* ========================================== */
+
+  var $ = function (id) { return document.getElementById(id); };
+  var money = function (n) { return '$' + n.toLocaleString('es-AR'); };
+  var esc = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); };
+  var wa = function (msg) { return 'https://wa.me/' + numero + '?text=' + encodeURIComponent(msg); };
+
+  var intro = $('cs-intro');
+  if (intro) setTimeout(function () { intro.classList.add('cs-done'); }, 3500);
+
+  var S = {};
+  function reset(view) {
+    S = { view: view, step: 1, prev: 0, looks: 3, date: FECHAS[0] ? FECHAS[0].id : '', video: true, reels: 0, brand: '', ig: '', deco: false,
+          purposes: ['Campaña'], needs: ['Foto', 'Estilismo'], vol: '10 a 25', when: 'El mes que viene' };
+  }
+  var flow = $('cs-flow'), body = $('cs-body'), modal = $('cs-modal');
+
+  function stack(el, list) {
+    el.innerHTML = list.map(function (p) { return '<img src="/split/' + p[0] + '.jpg" alt="" style="object-position:' + p[1] + '">'; }).join('');
+  }
+  function paintStack() {
+    [$('cs-stack-d'), $('cs-stack-m')].forEach(function (el) {
+      Array.prototype.forEach.call(el.children, function (img, i) {
+        img.className = (i === S.step - 1) ? 'is-cur' : (i === S.prev - 1 ? 'is-prev' : '');
+      });
+    });
+  }
+  function open(view) {
+    reset(view);
+    stack($('cs-stack-d'), FOTOS[view].d);
+    stack($('cs-stack-m'), FOTOS[view].m);
+    flow.hidden = false;
+    document.documentElement.style.overflow = 'hidden';
+    render();
+  }
+  function close() {
+    flow.hidden = true; modal.hidden = true;
+    document.documentElement.style.overflow = '';
+  }
+
+  function curDate() { return FECHAS.filter(function (d) { return d.id === S.date; })[0] || FECHAS[0] || {}; }
+  function prices() {
+    var bulk = S.looks >= PRECIO.volumenDesde;
+    var pV = bulk ? PRECIO.videoVolumen : PRECIO.video, pF = bulk ? PRECIO.fotoVolumen : PRECIO.foto;
+    var unit = S.video ? pV : pF;
+    return { bulk: bulk, pV: pV, pF: pF, unit: unit, total: S.looks * unit + S.reels * PRECIO.reel };
+  }
+  function pill(label, on, act, val) { return '<button type="button" class="cs-pill' + (on ? ' on' : '') + '" data-act="' + act + '" data-val="' + esc(val) + '">' + esc(label) + '</button>'; }
+
+  function stepFlash() {
+    var p = prices(), d = curDate();
+    if (S.step === 1) return '<h2>¿Cuántos looks o productos?</h2>' +
+      '<div style="display:flex;flex-direction:column;gap:8px"><p style="color:#e5e5e5;font-size:16px;line-height:1.5">Cada look incluye hasta 2 prendas, por ejemplo remera y pantalón.</p>' +
+      '<p class="cs-muted">¿Vendés accesorios o productos, como carteras? Cada producto cuenta como un look. No hace falta que tengas ropa para combinarlo: nosotras nos encargamos del estilismo.</p></div>' +
+      '<div class="cs-stepper"><button type="button" class="cs-round" data-act="looks" data-val="-1" aria-label="Un look menos">−</button><span class="cs-num">' + S.looks + '</span>' +
+      '<button type="button" class="cs-round" data-act="looks" data-val="1" aria-label="Un look más">+</button>' +
+      '<p class="cs-bubble">' + (p.bulk ? '¡Precio mejorado! Ahora pagás menos por cada look 🎉' : '¡A partir de ' + PRECIO.volumenDesde + ' looks, mejora el precio! 😉') + '</p></div>' +
+      '<p class="cs-muted">Solo fotos: <strong style="color:#fff">' + money(p.pF) + '</strong> por look · Fotos + video: <strong style="color:#fff">' + money(p.pV) + '</strong> por look</p>';
+    if (S.step === 2) return '<h2>Elegí la fecha</h2><div class="cs-dates">' + FECHAS.map(function (f) {
+        return '<button type="button" class="cs-date' + (f.id === S.date ? ' on' : '') + '" data-act="date" data-val="' + f.id + '"><img src="' + f.foto + '" alt="Modelo ' + esc(f.modelo) + '">' +
+          '<span class="cs-date-d">' + esc(f.fecha) + '</span><span class="cs-date-s">Modelo: ' + esc(f.modelo) + '</span><span class="cs-date-s">Locación: ' + esc(f.locacion) + '</span>' +
+          '<span class="cs-date-c">' + esc(f.cupos) + '</span>' + (f.deco ? '<span class="cs-date-x">Opcional: deco fiestas ✨</span>' : '') + '</button>';
+      }).join('') + '</div><p class="cs-muted" style="font-size:13px">Las prendas se entregan hasta 1 día antes en el estudio.</p>' +
+      '<button type="button" class="cs-textlink" data-act="notify">¿Ninguna fecha te queda bien? Avisame de las próximas</button>';
+    if (S.step === 3) return '<h2>¿Sumamos video?</h2><p class="cs-muted" style="font-size:16px">Clips cortos para reels y stories, grabados en la misma jornada. Todos los clips van juntos en un mismo video.</p>' +
+      '<div class="cs-pills">' + pill('Fotos + video · ' + money(p.pV) + ' por look · ' + money(S.looks * p.pV), S.video, 'video', '1') +
+      pill('Solo fotos · ' + money(p.pF) + ' por look · ' + money(S.looks * p.pF), !S.video, 'video', '0') + '</div>' +
+      '<div class="cs-sep"><h3>¿Y un reel editado?</h3><p class="cs-muted">Incluye texto, música y transiciones dinámicas y simples. Ideal para lanzamientos, promos o productos estrella.</p>' +
+      '<div class="cs-stepper"><span>Quiero sumar</span><button type="button" class="cs-round sm" data-act="reels" data-val="-1" aria-label="Un reel menos">−</button><span class="cs-num sm">' + S.reels + '</span>' +
+      '<button type="button" class="cs-round sm" data-act="reels" data-val="1" aria-label="Un reel más">+</button><span>reels extra · <strong>' + money(PRECIO.reel) + '</strong> c/u</span>' +
+      '<button type="button" class="cs-ghost" data-act="reelsModal">Ver ejemplos ▸</button></div></div>';
+    if (S.step === 4) return '<h2>Contanos de tu marca</h2>' +
+      '<div class="cs-field"><label class="cs-label" for="cs-brand">Nombre de la marca</label><input class="cs-input" id="cs-brand" data-field="brand" value="' + esc(S.brand) + '" placeholder="Ej: Juliette"></div>' +
+      '<div class="cs-field"><label class="cs-label" for="cs-ig">Si tenés redes, dejanos tu @</label><input class="cs-input" id="cs-ig" data-field="ig" value="' + esc(S.ig) + '" placeholder="@tumarca"></div>' +
+      (d.deco ? '<div class="cs-pills">' + pill((S.deco ? '✓' : '+') + ' Sumá deco de fiestas sin costo ✨', S.deco, 'deco', '1') + '</div>' : '');
+    var sena = money(Math.round(p.total * PRECIO.sena));
+    return '<h2>Tu Flash Day</h2><div class="cs-rows">' +
+      '<div class="cs-row"><span>Marca</span><span>' + esc((S.brand || '—') + (S.ig ? ' · ' + S.ig : '')) + '</span></div>' +
+      '<div class="cs-row"><span>Looks</span><span>' + S.looks + ' × ' + money(p.unit) + '</span></div>' +
+      '<div class="cs-row"><span>Fecha</span><span>' + esc(d.fecha || '') + '</span></div>' +
+      '<div class="cs-row"><span>Video</span><span>' + (S.video ? 'Sí, fotos + video' : 'Solo fotos') + '</span></div>' +
+      '<div class="cs-row"><span>Reels editados</span><span>' + (S.reels ? S.reels + ' × ' + money(PRECIO.reel) : 'Ninguno') + '</span></div>' +
+      (d.deco ? '<div class="cs-row"><span>Deco de fiestas</span><span>' + (S.deco ? 'Sí, sin costo' : 'No') + '</span></div>' : '') +
+      '<div class="cs-total"><span>Total</span><strong>' + money(p.total) + '</strong></div></div>' +
+      '<div class="cs-boxes"><div class="cs-box"><span class="cs-label">Qué recibís</span><span>Hasta 10 fotos editadas por look.</span>' +
+      (S.video ? '<span>Clips de todos los looks en un solo video.</span>' : '') + '<span>Entrega en 5 días hábiles como máximo.</span></div>' +
+      '<div class="cs-box"><span class="cs-label">Tus prendas</span><span>Tienen que llegar hasta el ' + esc(d.entrega || '') + ', un día antes.</span><span>' + esc(DIRECCION) + '.</span></div></div>' +
+      '<p class="cs-yellow">Para asegurar tu cupo se abona una seña del ' + Math.round(PRECIO.sena * 100) + '%: <strong>' + sena + '</strong>. La seña no es reembolsable si cancelás.</p>';
+  }
+  function flashMsg() {
+    var p = prices(), d = curDate();
+    return '¡Hola Ciava! Soy de ' + (S.brand || '[marca]') + (S.ig ? ' (' + S.ig + ')' : '') + '. Quiero confirmar mi reserva: ' + S.looks + ' looks en el Flash Day del ' + d.fecha +
+      (S.video ? ', con video' : ', solo fotos') + (S.reels ? ', ' + S.reels + (S.reels === 1 ? ' reel editado' : ' reels editados') : '') +
+      (S.deco && d.deco ? ' y deco de fiestas' : '') + '. Total ' + money(p.total) + '.';
+  }
+  function list(key, opts) { return '<div class="cs-pills">' + opts.map(function (o) { var on = Array.isArray(S[key]) ? S[key].indexOf(o) > -1 : S[key] === o; return pill(o, on, 'pick', key + '|' + o); }).join('') + '</div>'; }
+  function stepProdu() {
+    if (S.step === 1) return '<h2>¿Para qué es?</h2><p class="cs-muted" style="font-size:16px">Podés elegir más de una.</p>' + list('purposes', ['Campaña', 'E-commerce', 'Redes', 'Lanzamiento']);
+    if (S.step === 2) return '<h2>¿Qué necesitás?</h2>' + list('needs', ['Foto', 'Video', 'Estilismo', 'Modelo', 'Locación']);
+    if (S.step === 3) return '<h2>¿Cuánto y para cuándo?</h2><span class="cs-label">Looks o productos</span>' + list('vol', ['Hasta 10', '10 a 25', 'Más de 25']) +
+      '<span class="cs-label">Para cuándo</span>' + list('when', ['Este mes', 'El mes que viene', 'Sin apuro']);
+    return '<h2>Tu produ</h2><div class="cs-rows">' +
+      '<div class="cs-row"><span>Para</span><span>' + esc(S.purposes.join(', ') || 'A definir') + '</span></div>' +
+      '<div class="cs-row"><span>Incluye</span><span>' + esc(S.needs.join(', ') || 'A definir') + '</span></div>' +
+      '<div class="cs-row"><span>Volumen y fecha</span><span>' + esc(S.vol) + ' looks · ' + esc(S.when) + '</span></div>' +
+      '<div class="cs-total"><span>Producciones desde</span><strong>' + PRECIO.produDesde + '</strong></div></div>' +
+      '<p class="cs-muted" style="font-size:14px">Es un precio de referencia. El presupuesto final lo armamos juntas por WhatsApp, según todo lo que necesite tu marca.</p>';
+  }
+  function produMsg() {
+    return '¡Hola Ciava! Quiero armar una produ para ' + (S.purposes.join(', ').toLowerCase() || 'mi marca') + ': ' + (S.needs.join(', ').toLowerCase() || 'a definir') +
+      '. Son ' + S.vol.toLowerCase() + ' looks, para ' + S.when.toLowerCase() + '.';
+  }
+
+  function render() {
+    var isF = S.view === 'flash', n = isF ? 5 : 4;
+    $('cs-step-label').textContent = (isF ? 'Flash Day' : 'Produ personalizada') + ' · Paso ' + S.step + ' de ' + n;
+    $('cs-bar').style.width = Math.round(S.step / n * 100) + '%';
+    body.innerHTML = isF ? stepFlash() : stepProdu();
+    var last = S.step === n, cta = $('cs-cta');
+    $('cs-next').hidden = last; cta.hidden = !last;
+    if (last) { cta.textContent = isF ? 'Confirmar mi reserva por WhatsApp' : 'Hablemos por WhatsApp'; cta.href = wa(isF ? flashMsg() : produMsg()); }
+    paintStack();
+    body.parentNode.scrollTop = 0;
+  }
+  function go(step) { S.prev = S.step; S.step = step; render(); }
+
+  function openModal(html, small) { modal.innerHTML = '<div class="cs-dialog' + (small ? ' sm' : '') + '" role="dialog">' + html + '</div>'; modal.hidden = false; }
+  var xBtn = '<button type="button" class="cs-round sm" data-act="closeModal" aria-label="Cerrar" style="flex:none">✕</button>';
+  function reelsModal() {
+    openModal('<div class="cs-dialog-h"><h3>Ejemplos de reels editados</h3>' + xBtn + '</div><div class="cs-reels">' +
+      [1, 2, 3].map(function (i) { return '<video src="/split/reel-' + i + '.mp4" poster="/split/reel-' + i + '.jpg" controls playsinline muted loop preload="none"></video>'; }).join('') +
+      '</div><p class="cs-muted" style="font-size:13px">Tocá play para ver cada reel.</p>');
+  }
+  function notifyModal() {
+    openModal('<div class="cs-dialog-h"><h3>Te avisamos las próximas fechas</h3>' + xBtn + '</div>' +
+      '<div class="cs-field"><label class="cs-label" for="cs-nb">Nombre de la marca</label><input class="cs-input" id="cs-nb" placeholder="Ej: Juliette"></div>' +
+      '<div class="cs-field"><label class="cs-label" for="cs-nr">Rubro</label><input class="cs-input" id="cs-nr" placeholder="Ej: indumentaria, accesorios"></div>' +
+      '<div class="cs-field"><label class="cs-label" for="cs-nw">Tu WhatsApp</label><input class="cs-input" id="cs-nw" type="tel" placeholder="11 1234 5678"></div>' +
+      '<button type="button" class="cs-next" data-act="sendNotify">Quiero que me avisen</button>', true);
+  }
+
+  document.addEventListener('click', function (e) {
+    var o = e.target.closest('[data-open]');
+    if (o) { open(o.getAttribute('data-open')); return; }
+    if (!flow || flow.hidden) return;
+    var t = e.target.closest('[data-act]');
+    if (!t) { if (e.target === modal) modal.hidden = true; return; }
+    var act = t.getAttribute('data-act'), val = t.getAttribute('data-val');
+    if (act === 'looks') { S.looks = Math.min(20, Math.max(1, S.looks + Number(val))); render(); }
+    else if (act === 'reels') { S.reels = Math.min(10, Math.max(0, S.reels + Number(val))); render(); }
+    else if (act === 'date') { S.date = val; render(); }
+    else if (act === 'video') { S.video = val === '1'; render(); }
+    else if (act === 'deco') { S.deco = !S.deco; render(); }
+    else if (act === 'pick') {
+      var k = val.split('|')[0], v = val.split('|')[1];
+      if (Array.isArray(S[k])) { var i = S[k].indexOf(v); if (i > -1) S[k].splice(i, 1); else S[k].push(v); } else S[k] = v;
+      render();
+    }
+    else if (act === 'reelsModal') reelsModal();
+    else if (act === 'notify') notifyModal();
+    else if (act === 'closeModal') modal.hidden = true;
+    else if (act === 'sendNotify') {
+      var b = ($('cs-nb').value || '[marca]'), r = ($('cs-nr').value || '[rubro]'), w = ($('cs-nw').value || '[número]');
+      window.open(wa('Hola Ciava! La marca ' + b + ' (' + r + ') quiere recibir las próximas fechas del Flash Day. WhatsApp: ' + w), '_blank');
+      modal.hidden = true;
+    }
+  });
+  document.addEventListener('input', function (e) {
+    var f = e.target.getAttribute && e.target.getAttribute('data-field');
+    if (f) { S[f] = e.target.value; }
+  });
+  $('cs-next').addEventListener('click', function () { go(S.step + 1); });
+  $('cs-back').addEventListener('click', function () { if (S.step === 1) close(); else go(S.step - 1); });
+  $('cs-close').addEventListener('click', close);
+  $('cs-cta').addEventListener('click', function () { this.href = wa(S.view === 'flash' ? flashMsg() : produMsg()); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !flow.hidden) { if (!modal.hidden) modal.hidden = true; else close(); } });
+})();
+</script>

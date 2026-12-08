@@ -7,11 +7,14 @@
  */
 import settings from '../data/settings.json';
 const numero = (settings.contact.whatsapp || '').replace(/[^\d]/g, '');
+const { modo = 'split' } = Astro.props;
+const inline = modo !== 'split';
 ---
 
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
+{!inline && (
 <section id="hero" class="cs">
   <div class="cs-split">
     <button type="button" class="cs-half" data-open="flash" aria-label="Flash Day: cotizá en 5 pasos">
@@ -42,8 +45,9 @@ const numero = (settings.contact.whatsapp || '').replace(/[^\d]/g, '');
     <p class="cs-intro-s">Elegí cómo querés trabajar con nosotras</p>
   </div>
 </section>
+)}
 
-<div class="cs-flow" id="cs-flow" hidden>
+<div class={inline ? "cs-flow cs-inline" : "cs-flow"} id="cs-flow" hidden={!inline}>
   <div class="cs-photo">
     <div class="cs-stack cs-stack-d" id="cs-stack-d"></div>
     <div class="cs-stack cs-stack-m" id="cs-stack-m"></div>
@@ -67,7 +71,7 @@ const numero = (settings.contact.whatsapp || '').replace(/[^\d]/g, '');
 <style is:global>
   .cs, .cs-flow { font-family: 'Manrope', system-ui, sans-serif; color: #fff; }
   .cs { position: relative; margin-top: 76px; height: calc(100svh - 76px); min-height: 560px; background: #0a0a0a; overflow: hidden; }
-  @media (min-width: 768px) { .cs { margin-top: 92px; height: calc(100vh - 92px); } }
+  @media (min-width: 768px) { .cs { margin-top: 49px; height: calc(100vh - 49px); } }
   .cs-split { display: flex; flex-direction: column; width: 100%; height: 100%; }
   @media (min-width: 900px) { .cs-split { flex-direction: row; } }
   .cs-half { position: relative; flex: 1 1 0; overflow: hidden; border: 0; padding: 0; margin: 0; background: #0a0a0a; color: #fff; text-align: left; cursor: pointer; font: inherit; min-height: 0; }
@@ -110,6 +114,10 @@ const numero = (settings.contact.whatsapp || '').replace(/[^\d]/g, '');
   /* Cotizador */
   .cs-flow { position: fixed; inset: 0; z-index: 9500; background: #0a0a0a; display: flex; flex-direction: column; }
   .cs-flow[hidden] { display: none; }
+  .cs-flow.cs-inline { position: relative; inset: auto; z-index: 1; margin-top: 76px; height: calc(100svh - 76px); min-height: 620px; }
+  .cs-inline .cs-nav { position: absolute; }
+  .cs-inline .cs-close { display: none; }
+  @media (min-width: 768px) { .cs-flow.cs-inline { margin-top: 49px; height: calc(100vh - 49px); } }
   .cs-photo { position: relative; flex: 0 0 250px; overflow: hidden; }
   .cs-stack { position: absolute; inset: 0; animation: cs-fade 1.2s ease both; }
   .cs-stack img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; opacity: 0; z-index: 0; }
@@ -197,7 +205,7 @@ const numero = (settings.contact.whatsapp || '').replace(/[^\d]/g, '');
   }
 </style>
 
-<script is:inline define:vars={{ numero }}>
+<script is:inline define:vars={{ numero, modo }}>
 (function () {
   /* ================= CONFIG ================= */
   var FECHAS = [
@@ -244,10 +252,11 @@ const numero = (settings.contact.whatsapp || '').replace(/[^\d]/g, '');
     stack($('cs-stack-d'), FOTOS[view].d);
     stack($('cs-stack-m'), FOTOS[view].m);
     flow.hidden = false;
-    document.documentElement.style.overflow = 'hidden';
+    if (modo === 'split') document.documentElement.style.overflow = 'hidden';
     render();
   }
   function close() {
+    if (modo !== 'split') return;
     flow.hidden = true; modal.hidden = true;
     document.documentElement.style.overflow = '';
   }
@@ -332,11 +341,15 @@ const numero = (settings.contact.whatsapp || '').replace(/[^\d]/g, '');
     body.innerHTML = isF ? stepFlash() : stepProdu();
     var last = S.step === n, cta = $('cs-cta');
     $('cs-next').hidden = last; cta.hidden = !last;
+    $('cs-back').style.visibility = (modo !== 'split' && S.step === 1) ? 'hidden' : '';
     if (last) { cta.textContent = isF ? 'Confirmar mi reserva por WhatsApp' : 'Hablemos por WhatsApp'; cta.href = wa(isF ? flashMsg() : produMsg()); }
     paintStack();
     body.parentNode.scrollTop = 0;
   }
-  function go(step) { S.prev = S.step; S.step = step; render(); }
+  function go(step) {
+    S.prev = S.step; S.step = step; render();
+    if (modo !== 'split') { var top = flow.getBoundingClientRect().top + window.scrollY - (window.innerWidth >= 768 ? 49 : 76); if (Math.abs(window.scrollY - top) > 4) window.scrollTo({ top: top, behavior: 'smooth' }); }
+  }
 
   function openModal(html, small) { modal.innerHTML = '<div class="cs-dialog' + (small ? ' sm' : '') + '" role="dialog">' + html + '</div>'; modal.hidden = false; }
   var xBtn = '<button type="button" class="cs-round sm" data-act="closeModal" aria-label="Cerrar" style="flex:none">✕</button>';
@@ -357,6 +370,7 @@ const numero = (settings.contact.whatsapp || '').replace(/[^\d]/g, '');
     var o = e.target.closest('[data-open]');
     if (o) { open(o.getAttribute('data-open')); return; }
     if (!flow || flow.hidden) return;
+    if (e.target.closest('.cs-flow') === null && !e.target.closest('.cs-modal')) return;
     var t = e.target.closest('[data-act]');
     if (!t) { if (e.target === modal) modal.hidden = true; return; }
     var act = t.getAttribute('data-act'), val = t.getAttribute('data-val');
@@ -387,6 +401,7 @@ const numero = (settings.contact.whatsapp || '').replace(/[^\d]/g, '');
   $('cs-back').addEventListener('click', function () { if (S.step === 1) close(); else go(S.step - 1); });
   $('cs-close').addEventListener('click', close);
   $('cs-cta').addEventListener('click', function () { this.href = wa(S.view === 'flash' ? flashMsg() : produMsg()); });
+  if (modo !== 'split') open(modo);
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !flow.hidden) { if (!modal.hidden) modal.hidden = true; else close(); } });
 })();
 </script>

@@ -13,18 +13,18 @@ const isActive = (href) => {
 ---
 
 <header id="header" class="fixed top-0 z-50 w-full bg-ciava-black/95 backdrop-blur-md border-b border-white/5 transition-all duration-500">
-  <div class="container mx-auto max-w-7xl px-4 py-4 sm:px-6 sm:py-5 md:py-6">
-    <nav class="flex items-center justify-between" aria-label="Navegación principal">
+  <div class="container mx-auto max-w-7xl px-4 py-4 sm:px-6 sm:py-5 md:py-0">
+    <nav class="flex items-center justify-between md:h-12" aria-label="Navegación principal">
       <!-- Logo -->
       <a href="/" class="group relative" aria-label="CIAVA Studio - Inicio">
-        <span class="text-base font-serif font-light tracking-[0.15em] text-white transition-all duration-300 sm:text-xl sm:tracking-[0.2em] md:text-2xl group-hover:text-ciava-gold/90">
+        <span class="text-base font-serif font-light tracking-[0.15em] text-white transition-all duration-300 sm:text-xl sm:tracking-[0.2em] md:text-lg group-hover:text-ciava-gold/90">
           CIAVA STUDIO
         </span>
         <div class="absolute -bottom-1 left-0 h-px w-0 bg-ciava-gold/50 transition-all duration-500 group-hover:w-full"></div>
       </a>
 
       <!-- Desktop Menu -->
-      <div class="hidden md:flex items-center gap-10 lg:gap-12">
+      <div class="hidden md:flex items-center gap-7 lg:gap-9">
         <a 
           href="/trabajos" class={`menu-link group relative text-[13px] font-light tracking-[0.15em] transition-all duration-300 hover:text-white ${isActive('/trabajos') ? 'text-white font-semibold' : 'text-white/60'}`}
         >
@@ -73,9 +73,15 @@ PERSONALIZADA
             <span class="absolute -bottom-1.5 left-0 h-px w-0 bg-ciava-gold/50 transition-all duration-500 group-hover:w-full"></span>
           </span>
         </a>
+        <a
+          href="/#hero"
+          class="rounded-full bg-white px-5 py-1.5 text-[12px] font-semibold tracking-[0.12em] text-[#0a0a0a] transition-all duration-300 hover:opacity-85"
+        >
+          COTIZADOR ONLINE
+        </a>
         <a 
           href="/#contact" 
-          class="group relative overflow-hidden border border-ciava-gold/30 px-6 py-2.5 text-[13px] font-light tracking-[0.15em] text-ciava-gold/90 transition-all duration-400 hover:border-ciava-gold hover:bg-ciava-gold hover:text-ciava-black"
+          class="group relative overflow-hidden border border-ciava-gold/30 px-5 py-1.5 text-[12px] font-light tracking-[0.15em] text-ciava-gold/90 transition-all duration-400 hover:border-ciava-gold hover:bg-ciava-gold hover:text-ciava-black"
         >
           CONTACTO
         </a>
@@ -111,6 +117,7 @@ PERSONALIZADA
   
   <!-- Contenido del menú -->
   <nav class="relative z-10 flex flex-col items-center gap-8 text-center px-6" aria-label="Menú móvil">
+    <a href="/#hero" class="mobile-menu-link rounded-full bg-white px-6 py-2.5 text-base font-semibold tracking-[0.12em] text-[#0a0a0a]">COTIZADOR ONLINE</a>
     <a 
       href="/trabajos" class={`mobile-menu-link text-2xl font-serif font-light tracking-[0.15em] transition-all duration-300 hover:text-ciava-gold ${isActive('/trabajos') ? 'text-white font-semibold' : 'text-white/70'}`}
     >

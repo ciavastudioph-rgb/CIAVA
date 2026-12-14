@@ -247,6 +247,8 @@ const inline = modo !== 'split';
       });
     });
   }
+  // Analytics: registra hasta qué paso llega cada persona en el cotizador
+  function ga(name, params) { try { if (window.gtag) window.gtag('event', name, params); } catch (e) {} }
   function open(view) {
     reset(view);
     stack($('cs-stack-d'), FOTOS[view].d);
@@ -254,6 +256,7 @@ const inline = modo !== 'split';
     flow.hidden = false;
     if (modo === 'split') document.documentElement.style.overflow = 'hidden';
     render();
+    if (modo === 'split') ga('cotizador_inicio', { cotizador: view });
   }
   function close() {
     if (modo !== 'split') return;
@@ -312,7 +315,7 @@ const inline = modo !== 'split';
   }
   function flashMsg() {
     var p = prices(), d = curDate();
-    return '¡Hola Ciava! Soy de ' + (S.brand || '[marca]') + (S.ig ? ' (' + S.ig + ')' : '') + '. Quiero confirmar mi reserva: ' + S.looks + ' looks en el Flash Day del ' + d.fecha +
+    return '¡Hola Ciava! Vengo de la web 🌐 Soy de ' + (S.brand || '[marca]') + (S.ig ? ' (' + S.ig + ')' : '') + '. Quiero confirmar mi reserva: ' + S.looks + ' looks en el Flash Day del ' + d.fecha +
       (S.video ? ', con video' : ', solo fotos') + (S.reels ? ', ' + S.reels + (S.reels === 1 ? ' reel editado' : ' reels editados') : '') +
       (S.deco && d.deco ? ' y deco de fiestas' : '') + '. Total ' + money(p.total) + '.';
   }
@@ -330,7 +333,7 @@ const inline = modo !== 'split';
       '<p class="cs-muted" style="font-size:14px">Es un precio de referencia. El presupuesto final lo armamos juntas por WhatsApp, según todo lo que necesite tu marca.</p>';
   }
   function produMsg() {
-    return '¡Hola Ciava! Quiero armar una produ para ' + (S.purposes.join(', ').toLowerCase() || 'mi marca') + ': ' + (S.needs.join(', ').toLowerCase() || 'a definir') +
+    return '¡Hola Ciava! Vengo de la web 🌐 Quiero armar una produ para ' + (S.purposes.join(', ').toLowerCase() || 'mi marca') + ': ' + (S.needs.join(', ').toLowerCase() || 'a definir') +
       '. Son ' + S.vol.toLowerCase() + ' looks, para ' + S.when.toLowerCase() + '.';
   }
 
@@ -348,6 +351,7 @@ const inline = modo !== 'split';
   }
   function go(step) {
     S.prev = S.step; S.step = step; render();
+    if (step > S.prev) ga('cotizador_paso', { cotizador: S.view, paso: step });
     if (modo !== 'split') { var top = flow.getBoundingClientRect().top + window.scrollY - (window.innerWidth >= 768 ? 49 : 76); if (Math.abs(window.scrollY - top) > 4) window.scrollTo({ top: top, behavior: 'smooth' }); }
   }
 
@@ -389,7 +393,7 @@ const inline = modo !== 'split';
     else if (act === 'closeModal') modal.hidden = true;
     else if (act === 'sendNotify') {
       var b = ($('cs-nb').value || '[marca]'), r = ($('cs-nr').value || '[rubro]'), w = ($('cs-nw').value || '[número]');
-      window.open(wa('Hola Ciava! La marca ' + b + ' (' + r + ') quiere recibir las próximas fechas del Flash Day. WhatsApp: ' + w), '_blank');
+      window.open(wa('¡Hola Ciava! Vengo de la web 🌐 La marca ' + b + ' (' + r + ') quiere recibir las próximas fechas del Flash Day. WhatsApp: ' + w), '_blank');
       modal.hidden = true;
     }
   });

@@ -165,6 +165,12 @@ const money = (n: number) => '$' + n.toLocaleString('es-AR');
   /* En esta landing no mostramos el menú ni el botón flotante: una sola acción, reservar */
   body:has(.fs) .ch-header, body:has(.fs) #mobile-menu, body:has(.fs) .wa-bubble { display: none !important; }
   body:has(.fs) { background: #e9e8e6 !important; }
+  /* Cuenta regresiva (se dibuja con JS, por eso va global) */
+  .fs-cd-t { font-size: 12px; font-weight: 600; text-transform: uppercase; margin-right: 2px; }
+  .fs-cd div { background: #fff; border-radius: 8px; padding: 4px 8px; text-align: center; min-width: 46px; }
+  .fs-cd strong { display: block; font-size: 17px; font-weight: 700; line-height: 1.2; }
+  .fs-cd small { font-size: 10px; color: #666; }
+  @media (min-width: 900px) { .fs-cd div { min-width: 56px; padding: 6px 10px; } .fs-cd strong { font-size: 22px; } }
 </style>
 
 <style>
@@ -191,10 +197,6 @@ const money = (n: number) => '$' + n.toLocaleString('es-AR');
   .fs-flash.go { animation: fs-fl .55s ease-out; }
   @keyframes fs-fl { 0% { opacity: .9; } 100% { opacity: 0; } }
   .fs-cd { display: flex; align-items: center; gap: 6px; margin-top: 10px; }
-  .fs-cd-t { font-size: 12px; font-weight: 600; text-transform: uppercase; margin-right: 2px; }
-  .fs-cd div { background: #fff; border-radius: 8px; padding: 4px 8px; text-align: center; min-width: 46px; }
-  .fs-cd strong { display: block; font-size: 17px; font-weight: 700; line-height: 1.2; }
-  .fs-cd small { font-size: 10px; color: #666; }
   @media (prefers-reduced-motion: reduce) { .fs-tape span { animation: none; } }
   .fs-head { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
   .fs-br2 { display: none; }
@@ -253,8 +255,6 @@ const money = (n: number) => '$' + n.toLocaleString('es-AR');
     .fs { display: grid; grid-template-columns: 1.3fr 1fr; column-gap: 48px; align-items: center; max-width: 1100px; margin: 0 auto; padding: 48px 40px 40px; min-height: 0; }
     .fs-text { grid-column: 1; padding: 0; }
     .fs-tape { grid-column: 1 / -1; margin: -48px -40px 40px; font-size: 13px; padding: 9px 0; }
-    .fs-cd div { min-width: 56px; padding: 6px 10px; }
-    .fs-cd strong { font-size: 22px; }
     .fs-box { grid-column: 2; margin: 0; padding: 32px; }
     .fs-modelo, .fs-looks, .fs-ig, .fs-foot { grid-column: 1 / -1; }
     .fs-brand { font-size: 13px; margin-bottom: 18px; }

@@ -71,6 +71,7 @@ const money = (n: number) => '$' + n.toLocaleString('es-AR');
       </div>
       <a class="fs-cta" id="fs-cta" href="#" target="_blank" rel="noopener">Reservar por WhatsApp</a>
       <p class="fs-note">La seña no es reembolsable. El resto se abona el día de la sesión.</p>
+      <a class="fs-interior" id="fs-interior" href="#" target="_blank" rel="noopener">¿Tu marca es del interior? Envío y devolución de prendas por correo →</a>
     </section>
 
     <section class="fs-modelo">
@@ -121,10 +122,11 @@ const money = (n: number) => '$' + n.toLocaleString('es-AR');
       try { if (window.gtag) window.gtag('event', 'flashsale_reserva', { looks: n }); } catch (e) {} try { if (window.fbq) window.fbq('track', 'Lead', { content_name: 'Flash Sale', value: n * PRECIO, currency: 'ARS' }); } catch (e) {}
     });
     $('fs-ig').addEventListener('click', function () { try { if (window.gtag) window.gtag('event', 'flashsale_ig'); } catch (e) {} });
-    // El botón fijo de abajo se esconde mientras se ve el recuadro de reserva
+    $('fs-interior').href = 'https://wa.me/' + numero + '?text=' + encodeURIComponent('¡Hola Ciava! Vengo del Flash Sale 🔥 Mi marca es del interior, ¿cómo es el envío de las prendas por correo?');
+    // El botón fijo de abajo y el de WhatsApp se esconden mientras se ve el recuadro de reserva (para no tapar los montos)
     var sticky = document.querySelector('.fs-sticky');
     if (sticky && 'IntersectionObserver' in window) {
-      new IntersectionObserver(function (es) { sticky.style.display = es[0].isIntersecting ? 'none' : ''; }).observe($('reservar'));
+      new IntersectionObserver(function (es) { var on = es[0].isIntersecting; sticky.style.display = on ? 'none' : ''; var wa = document.querySelector('.wa-wrap'); if (wa) { wa.style.opacity = on ? '0' : ''; wa.style.pointerEvents = on ? 'none' : ''; } }).observe($('reservar'));
     }
     // Pop-up de resultados
     var modal = $('fs-modal');
@@ -230,6 +232,7 @@ const money = (n: number) => '$' + n.toLocaleString('es-AR');
   .fs-rows div { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #ddd; font-size: 14px; }
   .fs-cta { display: block; text-align: center; background: #c4262e; color: #fff; font-weight: 700; font-size: 15px; text-transform: uppercase; letter-spacing: .04em; padding: 14px; text-decoration: none; border-radius: 999px; }
   .fs-cta:hover { background: #a51e25; }
+  .fs-interior { display: block; margin: 10px 0 0; text-align: center; color: #c4262e; font-size: 13px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
   .fs-note { margin: 8px 0 0; font-size: 11px; color: #777; text-align: center; }
 
   .fs-looks { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 18px 16px 0; height: 285px; }

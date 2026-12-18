@@ -16,6 +16,7 @@ const MODELO = 'Sofi';
 // ==================
 
 const numero = (settings.contact.whatsapp || '').replace(/[^\d]/g, '');
+const IG = settings.contact.instagramUrl || 'https://www.instagram.com/ciavastudio/';
 const money = (n: number) => '$' + n.toLocaleString('es-AR');
 ---
 
@@ -30,8 +31,8 @@ const money = (n: number) => '$' + n.toLocaleString('es-AR');
     <section class="fs-hero">
       <div class="fs-text">
         <p class="fs-brand">CIAVA</p>
-        <h1 class="fs-title">Flash<br /><span>Sale</span></h1>
-        <p class="fs-sub">Fotos para liquidar<br />tu stock de verano</p>
+        <h1 class="fs-title">Flash<br class="fs-br" /> <span>Sale</span></h1>
+        <p class="fs-sub">Fotos para liquidar tu stock de verano</p>
         <div class="fs-price">{money(PRECIO)} x look</div>
         <ul class="fs-list">
           <li>5 fotos + 1 video por look</li>
@@ -48,15 +49,17 @@ const money = (n: number) => '$' + n.toLocaleString('es-AR');
 
     <section class="fs-box" id="reservar">
       <h2 class="fs-h2">Reservá tu lugar</h2>
-      <p class="fs-label">¿Cuántos looks?</p>
-      <div class="fs-counter">
-        <button type="button" id="fs-menos" aria-label="Un look menos">−</button>
-        <span id="fs-n">3</span>
-        <button type="button" id="fs-mas" aria-label="Un look más">+</button>
+      <div class="fs-counter-row">
+        <p class="fs-label">¿Cuántos looks?</p>
+        <div class="fs-counter">
+          <button type="button" id="fs-menos" aria-label="Un look menos">−</button>
+          <span id="fs-n">3</span>
+          <button type="button" id="fs-mas" aria-label="Un look más">+</button>
+        </div>
       </div>
       <div class="fs-rows">
         <div><span>Total</span><strong id="fs-total"></strong></div>
-        <div><span>Seña para reservar (50%)</span><strong id="fs-sena"></strong></div>
+        <div><span>Seña (50%)</span><strong id="fs-sena"></strong></div>
       </div>
       <a class="fs-cta" id="fs-cta" href="#" target="_blank" rel="noopener">Reservar por WhatsApp</a>
       <p class="fs-note">La seña no es reembolsable. El resto se abona el día de la sesión.</p>
@@ -71,7 +74,9 @@ const money = (n: number) => '$' + n.toLocaleString('es-AR');
       </div>
     </section>
 
-    <footer class="fs-foot">CIAVA Studio · Nordelta · @ciavastudio</footer>
+    <a class="fs-ig" id="fs-ig" href={IG} target="_blank" rel="noopener">Mirá en nuestro IG los resultados que podés tener →</a>
+
+    <footer class="fs-foot">CIAVA Studio · Nordelta</footer>
     <a class="fs-sticky" href="#reservar">Reservar · {FECHA_CORTA}</a>
   </div>
 </Layout>
@@ -94,6 +99,12 @@ const money = (n: number) => '$' + n.toLocaleString('es-AR');
     $('fs-cta').addEventListener('click', function () {
       try { if (window.gtag) window.gtag('event', 'flashsale_reserva', { looks: n }); } catch (e) {}
     });
+    $('fs-ig').addEventListener('click', function () { try { if (window.gtag) window.gtag('event', 'flashsale_ig'); } catch (e) {} });
+    // El botón fijo de abajo se esconde mientras se ve el recuadro de reserva
+    var sticky = document.querySelector('.fs-sticky');
+    if (sticky && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { sticky.style.display = es[0].isIntersecting ? 'none' : ''; }).observe($('reservar'));
+    }
     paint();
   })();
 </script>
@@ -105,50 +116,77 @@ const money = (n: number) => '$' + n.toLocaleString('es-AR');
 </style>
 
 <style>
-  .fs { background: #e9e8e6; color: #111; font-family: 'Poppins', sans-serif; font-weight: 300; min-height: 100vh; padding-bottom: 80px; }
-  .fs-hero { display: grid; gap: 28px; max-width: 1100px; margin: 0 auto; padding: 28px 22px 8px; }
-  .fs-brand { margin: 0 0 18px; font-size: 13px; letter-spacing: .4em; font-weight: 600; }
-  .fs .fs-title { margin: 0; font-family: 'Poppins', sans-serif !important; font-weight: 700 !important; font-size: 72px; line-height: .95; letter-spacing: -.03em; text-transform: uppercase; color: #111; }
+  .fs { background: #e9e8e6; color: #111; font-family: 'Poppins', sans-serif; font-weight: 300; min-height: 100vh; padding-bottom: 84px; display: flex; flex-direction: column; }
+  /* Celu: todo seguido y compacto; la reserva sube antes que las fotos */
+  .fs-hero { display: contents; }
+  .fs-text { order: 1; padding: 18px 16px 0; }
+  .fs-box { order: 2; }
+  .fs-looks { order: 3; }
+  .fs-modelo { order: 4; }
+  .fs-ig { order: 5; }
+  .fs-foot { order: 6; }
+
+  .fs-brand { margin: 0 0 8px; font-size: 11px; letter-spacing: .4em; font-weight: 600; }
+  .fs .fs-title { margin: 0; font-family: 'Poppins', sans-serif !important; font-weight: 700 !important; font-size: 50px; line-height: 1; letter-spacing: -.03em; text-transform: uppercase; color: #111; }
   .fs .fs-title span { color: #c4262e; }
-  .fs-sub { margin: 16px 0 22px; font-weight: 700; font-size: 20px; line-height: 1.15; text-transform: uppercase; }
-  .fs-price { display: inline-block; background: #c4262e; color: #fff; font-weight: 700; font-size: 26px; padding: 14px 22px; letter-spacing: .01em; white-space: nowrap; }
-  .fs-list { list-style: none; margin: 22px 0 0; padding: 0; font-size: 18px; line-height: 1.6; }
-  .fs-date { margin: 18px 0 0; font-weight: 700; color: #c4262e; text-transform: uppercase; font-size: 17px; }
+  .fs-br { display: none; }
+  .fs-sub { margin: 6px 0 12px; font-weight: 600; font-size: 14px; line-height: 1.25; text-transform: uppercase; }
+  .fs-price { display: inline-block; background: #c4262e; color: #fff; font-weight: 700; font-size: 22px; padding: 8px 18px; white-space: nowrap; }
+  .fs-list { list-style: none; margin: 12px 0 0; padding: 0; font-size: 14px; line-height: 1.55; }
+  .fs-date { margin: 8px 0 0; font-weight: 700; color: #c4262e; text-transform: uppercase; font-size: 13px; }
   .fs-date span { color: #111; font-weight: 600; }
-  .fs-looks { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
-  .fs-looks img, .fs-grid img { width: 100%; height: 100%; object-fit: cover; display: block; background: #fff; }
 
-  .fs-box { max-width: 520px; margin: 36px auto 0; background: #fff; padding: 28px 22px; margin-left: 16px; margin-right: 16px; }
-  .fs .fs-h2 { margin: 0 0 16px; font-family: 'Poppins', sans-serif !important; font-weight: 700 !important; font-size: 22px; text-transform: uppercase; letter-spacing: -.01em; color: #111; }
-  .fs-label { margin: 0 0 10px; font-size: 15px; }
-  .fs-counter { display: flex; align-items: center; gap: 18px; }
-  .fs-counter button { width: 48px; height: 48px; border: 0; border-radius: 999px; background: #c4262e; color: #fff; font-size: 24px; line-height: 1; cursor: pointer; }
+  .fs-box { background: #fff; padding: 16px; margin: 14px 16px 0; }
+  .fs .fs-h2 { margin: 0 0 10px; font-family: 'Poppins', sans-serif !important; font-weight: 700 !important; font-size: 18px; text-transform: uppercase; letter-spacing: -.01em; color: #111; }
+  .fs-counter-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .fs-label { margin: 0; font-size: 14px; }
+  .fs-counter { display: flex; align-items: center; gap: 12px; }
+  .fs-counter button { width: 38px; height: 38px; border: 0; border-radius: 999px; background: #c4262e; color: #fff; font-size: 20px; line-height: 1; cursor: pointer; }
   .fs-counter button:hover { background: #a51e25; }
-  .fs-counter span { font-size: 32px; font-weight: 700; min-width: 40px; text-align: center; }
-  .fs-rows { margin: 22px 0; border-top: 1px solid #ddd; }
+  .fs-counter span { font-size: 24px; font-weight: 700; min-width: 28px; text-align: center; }
+  .fs-rows { margin: 12px 0; border-top: 1px solid #ddd; }
   .fs-rows strong { font-weight: 700; }
-  .fs-rows div { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid #ddd; font-size: 16px; }
-  .fs-cta { display: block; text-align: center; background: #c4262e; color: #fff; font-weight: 700; font-size: 17px; text-transform: uppercase; letter-spacing: .04em; padding: 18px; text-decoration: none; border-radius: 999px; }
+  .fs-rows div { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #ddd; font-size: 14px; }
+  .fs-cta { display: block; text-align: center; background: #c4262e; color: #fff; font-weight: 700; font-size: 15px; text-transform: uppercase; letter-spacing: .04em; padding: 14px; text-decoration: none; border-radius: 999px; }
   .fs-cta:hover { background: #a51e25; }
-  .fs-note { margin: 12px 0 0; font-size: 13px; color: #666; }
+  .fs-note { margin: 8px 0 0; font-size: 11px; color: #777; text-align: center; }
 
-  .fs-modelo { max-width: 1100px; margin: 44px auto 0; padding: 0 22px; }
-  .fs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; aspect-ratio: 2 / 1; }
-  .fs-foot { text-align: center; font-size: 12px; letter-spacing: .1em; text-transform: uppercase; color: #666; padding: 36px 0 0; }
+  .fs-looks { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 14px 16px 0; height: 250px; }
+  .fs-looks img, .fs-grid img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block; background: #fff; }
 
-  .fs-sticky { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 50; text-align: center; background: #c4262e; border-radius: 999px; box-shadow: 0 6px 20px rgba(0,0,0,.18); color: #fff; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; padding: 16px; text-decoration: none; font-size: 15px; }
+  .fs-modelo { margin: 18px 16px 0; }
+  .fs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; height: 150px; }
+
+  .fs-ig { display: block; margin: 18px 16px 0; text-align: center; border: 1.5px solid #c4262e; color: #c4262e; border-radius: 999px; padding: 12px 16px; font-weight: 600; font-size: 13px; text-decoration: none; }
+  .fs-ig:hover { background: #c4262e; color: #fff; }
+  .fs-foot { text-align: center; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: #777; padding: 18px 0 0; }
+
+  .fs-sticky { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 50; text-align: center; background: #c4262e; border-radius: 999px; box-shadow: 0 6px 20px rgba(0,0,0,.18); color: #fff; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; padding: 14px; text-decoration: none; font-size: 14px; }
 
   @media (min-width: 900px) {
-    .fs-hero { grid-template-columns: 1.05fr 1fr; align-items: center; padding: 48px 40px 8px; gap: 48px; }
-    .fs .fs-title { font-size: 120px; }
-    .fs-sub { font-size: 26px; }
-    .fs-price { font-size: 40px; }
-    .fs-list { font-size: 21px; }
-    .fs-box { margin: 56px auto 0; padding: 36px; }
-    .fs .fs-h2 { font-size: 28px; }
-    .fs-modelo { padding: 0 40px; }
-    .fs-grid { max-width: 620px; aspect-ratio: 2 / 1; }
+    .fs { display: block; padding-bottom: 40px; }
+    .fs-hero { display: grid; grid-template-columns: 1.05fr 1fr; align-items: center; gap: 48px; max-width: 1100px; margin: 0 auto; padding: 48px 40px 8px; }
+    .fs-text { padding: 0; }
+    .fs-brand { font-size: 13px; margin-bottom: 18px; }
+    .fs .fs-title { font-size: 120px; line-height: .95; }
+    .fs-br { display: inline; }
+    .fs-sub { font-size: 24px; margin: 16px 0 22px; font-weight: 700; }
+    .fs-price { font-size: 40px; padding: 16px 26px; }
+    .fs-list { font-size: 20px; margin-top: 22px; }
+    .fs-date { font-size: 17px; margin-top: 18px; }
+    .fs-looks { margin: 0; height: auto; }
+    .fs-looks img { height: auto; }
+    .fs-box { max-width: 520px; margin: 56px auto 0; padding: 36px; }
+    .fs .fs-h2 { font-size: 28px; margin-bottom: 16px; }
+    .fs-counter-row { flex-direction: column; align-items: flex-start; }
+    .fs-counter button { width: 48px; height: 48px; font-size: 24px; }
+    .fs-counter span { font-size: 32px; }
+    .fs-rows div { font-size: 16px; padding: 12px 0; }
+    .fs-cta { font-size: 17px; padding: 18px; }
+    .fs-note { font-size: 13px; text-align: left; }
+    .fs-modelo { max-width: 1100px; margin: 44px auto 0; padding: 0 40px; }
+    .fs-grid { max-width: 620px; height: 300px; }
+    .fs-ig { max-width: 520px; margin: 36px auto 0; font-size: 15px; padding: 14px 20px; }
     .fs-sticky { display: none; }
-    .fs { padding-bottom: 40px; }
   }
 </style>

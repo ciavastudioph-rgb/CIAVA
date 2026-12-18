@@ -131,13 +131,18 @@ const money = (n: number) => '$' + n.toLocaleString('es-AR');
     $('fs-modal-cta').addEventListener('click', closeRes);
     modal.addEventListener('click', function (e) { if (e.target === modal) closeRes(); });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hidden) closeRes(); });
+    // Botón flotante de WhatsApp: en esta página manda un mensaje de consulta del Flash Sale
+    var waMsg = '¡Hola Ciava! Vengo del Flash Sale 🔥 Tengo una consulta: ';
+    document.querySelectorAll('.wa-wrap a[href*="wa.me"]').forEach(function (a) {
+      a.href = 'https://wa.me/' + numero + '?text=' + encodeURIComponent(waMsg);
+    });
     paint();
   })();
 </script>
 
 <style is:global>
   /* En esta landing no mostramos el menú ni el botón flotante: una sola acción, reservar */
-  body:has(.fs) .ch-header, body:has(.fs) #mobile-menu, body:has(.fs) .wa-wrap { display: none !important; }
+  body:has(.fs) .ch-header, body:has(.fs) #mobile-menu, body:has(.fs) .wa-bubble { display: none !important; }
   body:has(.fs) { background: #e9e8e6 !important; }
 </style>
 
@@ -206,7 +211,7 @@ const money = (n: number) => '$' + n.toLocaleString('es-AR');
   .fs-ig:hover { background: #c4262e; color: #fff; }
   .fs-foot { text-align: center; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: #777; padding: 18px 0 0; }
 
-  .fs-sticky { position: fixed; left: 12px; right: 12px; bottom: 12px; z-index: 50; text-align: center; background: #c4262e; border-radius: 999px; box-shadow: 0 6px 20px rgba(0,0,0,.18); color: #fff; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; padding: 14px; text-decoration: none; font-size: 14px; }
+  .fs-sticky { position: fixed; left: 12px; right: 70px; bottom: 14px; z-index: 50; text-align: center; background: #c4262e; border-radius: 999px; box-shadow: 0 6px 20px rgba(0,0,0,.18); color: #fff; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; padding: 14px; text-decoration: none; font-size: 14px; }
 
   @media (min-width: 900px) {
     /* Compu: texto a la izquierda, reserva a la derecha; abajo modelo, refes e IG */

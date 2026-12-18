@@ -22,7 +22,7 @@ const money = (n: number) => '$' + n.toLocaleString('es-AR');
 
 <Layout
   title="Flash Sale · Fotos para liquidar tu stock de verano | CIAVA Studio"
-  description={`${money(PRECIO)} por look. 5 fotos + 1 video, entrega en 48 hs. Modelo, estilismo y estudio incluidos. ${FECHA}.`}
+  description={`${money(PRECIO)} por look. 5 fotos + 1 video, entrega en 48 hs. Fotógrafa, modelo, estilismo y estudio incluidos. ${FECHA}.`}
 >
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -37,13 +37,13 @@ const money = (n: number) => '$' + n.toLocaleString('es-AR');
         <ul class="fs-list">
           <li>5 fotos + 1 video por look</li>
           <li>Entrega en 48 hs</li>
-          <li>Incluye modelo, estilismo y estudio</li>
+          <li>Incluye fotógrafa, modelo, estilismo y estudio</li>
         </ul>
         <p class="fs-date">{FECHA} · <span>Cupos limitados</span></p>
       </div>
       <div class="fs-looks">
-        <img src="/flash-sale/look-1.jpg" alt="Look de verano: vestido amarillo" />
-        <img src="/flash-sale/look-2.jpg" alt="Look de verano: top amarillo y jean" />
+        <figure><img src="/flash-sale/look-2.jpg" alt="Foto de e-commerce: top amarillo y jean" /><figcaption>E-commerce</figcaption></figure>
+        <figure><img src="/flash-sale/contenido-1.jpg" alt="Foto de contenido: camisa a cuadros rojos" /><figcaption>Contenido</figcaption></figure>
       </div>
     </section>
 
@@ -66,7 +66,7 @@ const money = (n: number) => '$' + n.toLocaleString('es-AR');
     </section>
 
     <section class="fs-modelo">
-      <h2 class="fs-h2">Modelo: {MODELO}</h2>
+      <h2 class="fs-h2">Modelo de la fecha: {MODELO}</h2>
       <div class="fs-grid">
         <img src="/flash-sale/sofi-1.jpg" alt={`Modelo ${MODELO}`} />
         <img src="/flash-sale/sofi-2.jpg" alt={`Modelo ${MODELO}`} />
@@ -153,6 +153,8 @@ const money = (n: number) => '$' + n.toLocaleString('es-AR');
 
   .fs-looks { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 14px 16px 0; height: 250px; }
   .fs-looks, .fs-grid { grid-template-rows: minmax(0, 1fr); overflow: hidden; }
+  .fs-looks figure { position: relative; margin: 0; min-height: 0; overflow: hidden; }
+  .fs-looks figcaption { position: absolute; left: 8px; bottom: 8px; background: #fff; color: #111; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; padding: 5px 10px; border-radius: 999px; }
   .fs-looks img, .fs-grid img { min-height: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block; background: #fff; }
 
   .fs-modelo { margin: 18px 16px 0; }

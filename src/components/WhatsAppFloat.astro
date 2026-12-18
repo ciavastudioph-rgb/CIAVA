@@ -65,7 +65,7 @@ const href = `https://wa.me/${numero}?text=${encodeURIComponent('¡Hola Ciava! V
 <script is:inline>
   // Cuenta en Google Analytics cada vez que alguien abre WhatsApp desde la web (evento "whatsapp_click")
   (function () {
-    function track(where) { try { if (window.gtag) window.gtag('event', 'whatsapp_click', { origen: where || location.pathname }); } catch (e) {} }
+    function track(where) { try { if (window.gtag) window.gtag('event', 'whatsapp_click', { origen: where || location.pathname }); } catch (e) {} try { if (window.fbq) window.fbq('track', 'Contact', { content_name: where || location.pathname }); } catch (e) {} }
     document.addEventListener('click', function (e) {
       var a = e.target.closest && e.target.closest('a[href*="wa.me"]');
       if (a) track(a.dataset.origen || location.pathname);

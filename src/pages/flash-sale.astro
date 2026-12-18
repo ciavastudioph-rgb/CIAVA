@@ -42,6 +42,7 @@ const money = (n: number) => '$' + n.toLocaleString('es-AR');
         <p class="fs-date">{FECHA} · <span>Cupos limitados</span></p>
       </div>
       <div class="fs-looks">
+        <p class="fs-refes">Refes:</p>
         <figure><img src="/flash-sale/look-2.jpg" alt="Foto de e-commerce: top amarillo y jean" /><figcaption>E-commerce</figcaption></figure>
         <figure><img src="/flash-sale/contenido-1.jpg" alt="Foto de contenido: camisa a cuadros rojos" /><figcaption>Contenido</figcaption></figure>
       </div>
@@ -151,8 +152,10 @@ const money = (n: number) => '$' + n.toLocaleString('es-AR');
   .fs-cta:hover { background: #a51e25; }
   .fs-note { margin: 8px 0 0; font-size: 11px; color: #777; text-align: center; }
 
-  .fs-looks { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 14px 16px 0; height: 250px; }
+  .fs-looks { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 18px 16px 0; height: 285px; }
   .fs-looks, .fs-grid { grid-template-rows: minmax(0, 1fr); overflow: hidden; }
+  .fs .fs-looks { grid-template-rows: auto minmax(0, 1fr); }
+  .fs-refes { grid-column: 1 / -1; margin: 0 0 4px; font-weight: 700; font-size: 18px; text-transform: uppercase; letter-spacing: -.01em; }
   .fs-looks figure { position: relative; margin: 0; min-height: 0; overflow: hidden; }
   .fs-looks figcaption { position: absolute; left: 8px; bottom: 8px; background: #fff; color: #111; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; padding: 5px 10px; border-radius: 999px; }
   .fs-looks img, .fs-grid img { min-height: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block; background: #fff; }
@@ -177,7 +180,8 @@ const money = (n: number) => '$' + n.toLocaleString('es-AR');
     .fs-price { font-size: 40px; padding: 16px 26px; }
     .fs-list { font-size: 20px; margin-top: 22px; }
     .fs-date { font-size: 17px; margin-top: 18px; }
-    .fs-looks { margin: 0; height: 520px; }
+    .fs-looks { margin: 0; height: 560px; }
+    .fs-refes { font-size: 22px; }
     .fs-box { max-width: 520px; margin: 56px auto 0; padding: 36px; }
     .fs .fs-h2 { font-size: 28px; margin-bottom: 16px; }
     .fs-counter-row { flex-direction: column; align-items: flex-start; }

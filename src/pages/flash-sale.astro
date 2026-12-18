@@ -23,6 +23,9 @@ const money = (n: number) => '$' + n.toLocaleString('es-AR');
   title="Flash Sale · Fotos para liquidar tu stock de verano | CIAVA Studio"
   description={`${money(PRECIO)} por look. 5 fotos + 1 video, entrega en 48 hs. Modelo, estilismo y estudio incluidos. ${FECHA}.`}
 >
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet" />
   <div class="fs">
     <section class="fs-hero">
       <div class="fs-text">
@@ -102,10 +105,10 @@ const money = (n: number) => '$' + n.toLocaleString('es-AR');
 </style>
 
 <style>
-  .fs { background: #e9e8e6; color: #111; font-family: Helvetica, Arial, sans-serif; min-height: 100vh; padding-bottom: 80px; }
+  .fs { background: #e9e8e6; color: #111; font-family: 'Poppins', sans-serif; font-weight: 300; min-height: 100vh; padding-bottom: 80px; }
   .fs-hero { display: grid; gap: 28px; max-width: 1100px; margin: 0 auto; padding: 28px 22px 8px; }
   .fs-brand { margin: 0 0 18px; font-size: 13px; letter-spacing: .4em; font-weight: 600; }
-  .fs .fs-title { margin: 0; font-family: Helvetica, Arial, sans-serif !important; font-weight: 700 !important; font-size: 76px; line-height: .86; letter-spacing: -.04em; text-transform: uppercase; color: #111; }
+  .fs .fs-title { margin: 0; font-family: 'Poppins', sans-serif !important; font-weight: 700 !important; font-size: 72px; line-height: .95; letter-spacing: -.03em; text-transform: uppercase; color: #111; }
   .fs .fs-title span { color: #c4262e; }
   .fs-sub { margin: 16px 0 22px; font-weight: 700; font-size: 20px; line-height: 1.15; text-transform: uppercase; }
   .fs-price { display: inline-block; background: #c4262e; color: #fff; font-weight: 700; font-size: 30px; padding: 16px 26px; letter-spacing: .01em; }
@@ -116,12 +119,13 @@ const money = (n: number) => '$' + n.toLocaleString('es-AR');
   .fs-looks img, .fs-grid img { width: 100%; height: 100%; object-fit: cover; display: block; background: #fff; }
 
   .fs-box { max-width: 520px; margin: 36px auto 0; background: #fff; padding: 28px 22px; margin-left: 16px; margin-right: 16px; }
-  .fs .fs-h2 { margin: 0 0 16px; font-family: Helvetica, Arial, sans-serif !important; font-weight: 700 !important; font-size: 26px; text-transform: uppercase; letter-spacing: -.01em; color: #111; }
+  .fs .fs-h2 { margin: 0 0 16px; font-family: 'Poppins', sans-serif !important; font-weight: 700 !important; font-size: 26px; text-transform: uppercase; letter-spacing: -.01em; color: #111; }
   .fs-label { margin: 0 0 10px; font-size: 15px; }
   .fs-counter { display: flex; align-items: center; gap: 18px; }
   .fs-counter button { width: 48px; height: 48px; border: 1px solid #111; background: #fff; color: #111; font-size: 24px; cursor: pointer; }
   .fs-counter span { font-size: 32px; font-weight: 700; min-width: 40px; text-align: center; }
   .fs-rows { margin: 22px 0; border-top: 1px solid #ddd; }
+  .fs-rows strong { font-weight: 700; }
   .fs-rows div { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid #ddd; font-size: 16px; }
   .fs-cta { display: block; text-align: center; background: #c4262e; color: #fff; font-weight: 700; font-size: 17px; text-transform: uppercase; letter-spacing: .04em; padding: 18px; text-decoration: none; }
   .fs-cta:hover { background: #a51e25; }
@@ -135,7 +139,7 @@ const money = (n: number) => '$' + n.toLocaleString('es-AR');
 
   @media (min-width: 900px) {
     .fs-hero { grid-template-columns: 1.05fr 1fr; align-items: center; padding: 48px 40px 8px; gap: 48px; }
-    .fs .fs-title { font-size: 132px; }
+    .fs .fs-title { font-size: 120px; }
     .fs-sub { font-size: 26px; }
     .fs-price { font-size: 40px; }
     .fs-list { font-size: 21px; }

@@ -1,0 +1,288 @@
+---
+/**
+ * Landing Flash Sale (/flash-sale) — página para la pauta.
+ * PARA EDITAR: fecha, precio, seña y textos están en el bloque CONFIG de abajo.
+ * Fotos en /public/flash-sale/.
+ */
+import Layout from '../layouts/Layout.astro';
+import settings from '../data/settings.json';
+
+// ===== CONFIG =====
+const FECHA = 'Lunes 28 de diciembre';
+const FECHA_CORTA = '28/12';
+const PRECIO = 30000;      // por look
+const SENA = 0.5;          // 50% de seña
+const MODELO = 'Sofi';
+const FECHA_ISO = '2026-12-28T10:00:00-03:00'; // para la cuenta regresiva
+// ==================
+
+const numero = (settings.contact.whatsapp || '').replace(/[^\d]/g, '');
+const IG = settings.contact.instagramUrl || 'https://www.instagram.com/ciavastudio/';
+const money = (n: number) => '$' + n.toLocaleString('es-AR');
+---
+
+<Layout
+  title="Flash Sale · Fotos para liquidar tu stock de verano | CIAVA Studio"
+  description={`${money(PRECIO)} por look. 5 fotos + 1 video, entrega en 48 hs. Fotógrafa, modelo, estilismo y estudio incluidos. ${FECHA}.`}
+>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet" />
+  <div class="fs">
+    <div class="fs-tape" aria-hidden="true"><span id="fs-tape"></span></div>
+    <section class="fs-hero">
+      <div class="fs-text">
+        <p class="fs-brand">CIAVA</p>
+        <div class="fs-head">
+          <h1 class="fs-title">Flash<br class="fs-br" /> <span>Sale</span></h1>
+          <button type="button" class="fs-res-btn" id="fs-res-btn">Mirá los resultados<br class="fs-br2" /> que podés tener →</button>
+        </div>
+        <p class="fs-sub">Fotos para liquidar tu stock de verano</p>
+        <div class="fs-price">{money(PRECIO)} x look</div>
+        <ul class="fs-list">
+          <li>5 fotos + 1 video por look</li>
+          <li>Entrega en 48 hs</li>
+          <li>Incluye fotógrafa, modelo, estilismo y estudio</li>
+        </ul>
+        <p class="fs-date">{FECHA} · <span>Cupos limitados</span></p>
+        <div class="fs-cd" id="fs-cd" aria-label="Cuenta regresiva al Flash Sale"></div>
+        <div class="fs-flash" id="fs-flash" aria-hidden="true"></div>
+      </div>
+      <div class="fs-looks">
+        <p class="fs-refes">Refes:</p>
+        <figure><img src="/flash-sale/look-2.jpg" alt="Foto de e-commerce: top amarillo y jean" /><figcaption>E-commerce</figcaption></figure>
+        <figure><img src="/flash-sale/contenido-1.jpg" alt="Foto de contenido: camisa a cuadros rojos" /><figcaption>Contenido</figcaption></figure>
+      </div>
+    </section>
+
+    <section class="fs-box" id="reservar">
+      <h2 class="fs-h2">Reservá tu lugar</h2>
+      <div class="fs-counter-row">
+        <p class="fs-label">¿Cuántos looks?</p>
+        <div class="fs-counter">
+          <button type="button" id="fs-menos" aria-label="Un look menos">−</button>
+          <span id="fs-n">3</span>
+          <button type="button" id="fs-mas" aria-label="Un look más">+</button>
+        </div>
+      </div>
+      <div class="fs-rows">
+        <div><span>Total</span><strong id="fs-total"></strong></div>
+        <div><span>Seña (50%)</span><strong id="fs-sena"></strong></div>
+      </div>
+      <a class="fs-cta" id="fs-cta" href="#" target="_blank" rel="noopener">Reservar por WhatsApp</a>
+      <p class="fs-note">La seña no es reembolsable. El resto se abona el día de la sesión.</p>
+    </section>
+
+    <section class="fs-modelo">
+      <h2 class="fs-h2">Modelo de la fecha: {MODELO}</h2>
+      <div class="fs-grid">
+        <img src="/flash-sale/sofi-1.jpg" alt={`Modelo ${MODELO}`} />
+        <img src="/flash-sale/sofi-2.jpg" alt={`Modelo ${MODELO}`} />
+        <img src="/flash-sale/sofi-3.jpg" alt={`Modelo ${MODELO}`} />
+      </div>
+    </section>
+
+    <a class="fs-ig" id="fs-ig" href={IG} target="_blank" rel="noopener">Mirá en nuestro IG los resultados que podés tener →</a>
+
+    <div class="fs-modal" id="fs-modal" hidden>
+      <div class="fs-modal-box" role="dialog" aria-label="Resultados de nuestras producciones">
+        <div class="fs-modal-top">
+          <p class="fs-modal-t">Resultados reales</p>
+          <button type="button" class="fs-modal-x" id="fs-modal-x" aria-label="Cerrar">✕</button>
+        </div>
+        <div class="fs-modal-grid">
+          {[1,2,3,4,5,6,7,8].map((n) => <img src={`/flash-sale/resultado-${n}.jpg`} alt="Foto de una producción de CIAVA" loading="lazy" />)}
+        </div>
+        <a class="fs-cta fs-modal-cta" href="#reservar" id="fs-modal-cta">Quiero estas fotos · Reservar</a>
+      </div>
+    </div>
+
+    <footer class="fs-foot">CIAVA Studio · Nordelta</footer>
+    <a class="fs-sticky" href="#reservar">Reservar · {FECHA_CORTA}</a>
+  </div>
+</Layout>
+
+<script is:inline define:vars={{ numero, PRECIO, SENA, FECHA_CORTA, FECHA_ISO }}>
+  (function () {
+    var n = 3;
+    var $ = function (id) { return document.getElementById(id); };
+    var money = function (v) { return '$' + Math.round(v).toLocaleString('es-AR'); };
+    function paint() {
+      $('fs-n').textContent = n;
+      $('fs-total').textContent = money(n * PRECIO);
+      $('fs-sena').textContent = money(n * PRECIO * SENA);
+      var msg = '¡Hola Ciava! Vengo del Flash Sale 🔥 Quiero reservar ' + n + (n === 1 ? ' look' : ' looks') +
+        ' para el ' + FECHA_CORTA + ' (total ' + money(n * PRECIO) + ', seña ' + money(n * PRECIO * SENA) + '). Mi marca es: ';
+      $('fs-cta').href = 'https://wa.me/' + numero + '?text=' + encodeURIComponent(msg);
+    }
+    $('fs-menos').addEventListener('click', function () { if (n > 1) { n--; paint(); } });
+    $('fs-mas').addEventListener('click', function () { if (n < 30) { n++; paint(); } });
+    $('fs-cta').addEventListener('click', function () {
+      try { if (window.gtag) window.gtag('event', 'flashsale_reserva', { looks: n }); } catch (e) {} try { if (window.fbq) window.fbq('track', 'Lead', { content_name: 'Flash Sale', value: n * PRECIO, currency: 'ARS' }); } catch (e) {}
+    });
+    $('fs-ig').addEventListener('click', function () { try { if (window.gtag) window.gtag('event', 'flashsale_ig'); } catch (e) {} });
+    // El botón fijo de abajo se esconde mientras se ve el recuadro de reserva
+    var sticky = document.querySelector('.fs-sticky');
+    if (sticky && 'IntersectionObserver' in window) {
+      new IntersectionObserver(function (es) { sticky.style.display = es[0].isIntersecting ? 'none' : ''; }).observe($('reservar'));
+    }
+    // Pop-up de resultados
+    var modal = $('fs-modal');
+    function openRes() { modal.hidden = false; document.documentElement.style.overflow = 'hidden'; try { if (window.gtag) window.gtag('event', 'flashsale_resultados'); } catch (e) {} }
+    function closeRes() { modal.hidden = true; document.documentElement.style.overflow = ''; }
+    $('fs-res-btn').addEventListener('click', openRes);
+    $('fs-modal-x').addEventListener('click', closeRes);
+    $('fs-modal-cta').addEventListener('click', closeRes);
+    modal.addEventListener('click', function (e) { if (e.target === modal) closeRes(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hidden) closeRes(); });
+    // Botón flotante de WhatsApp: en esta página manda un mensaje de consulta del Flash Sale
+    var waMsg = '¡Hola Ciava! Vengo del Flash Sale 🔥 Tengo una consulta: ';
+    document.querySelectorAll('.wa-wrap a[href*="wa.me"]').forEach(function (a) {
+      a.href = 'https://wa.me/' + numero + '?text=' + encodeURIComponent(waMsg);
+    });
+    // Cinta que corre arriba
+    var tape = 'FLASH SALE · $' + PRECIO.toLocaleString('es-AR') + ' X LOOK · ' + FECHA_CORTA + ' · CUPOS LIMITADOS · FOTÓGRAFA + MODELO + ESTILISMO · ';
+    $('fs-tape').textContent = tape + tape + tape + tape;
+    // Flash de cámara sobre el título (al entrar, cada 7 s y al tocar el título)
+    var fl = $('fs-flash');
+    function shoot() { fl.classList.remove('go'); void fl.offsetWidth; fl.classList.add('go'); }
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) { setTimeout(shoot, 700); setInterval(shoot, 7000); }
+    document.querySelector('.fs-title').addEventListener('click', shoot);
+    // Cuenta regresiva
+    var end = new Date(FECHA_ISO);
+    function tick() {
+      var s = Math.max(0, Math.floor((end - new Date()) / 1000));
+      if (!s) { $('fs-cd').style.display = 'none'; return; }
+      var parts = [[Math.floor(s / 86400), 'días'], [Math.floor(s % 86400 / 3600), 'horas'], [Math.floor(s % 3600 / 60), 'min'], [s % 60, 'seg']];
+      $('fs-cd').innerHTML = '<span class="fs-cd-t">Faltan</span>' + parts.map(function (p) { return '<div><strong>' + String(p[0]).padStart(2, '0') + '</strong><small>' + p[1] + '</small></div>'; }).join('');
+    }
+    tick(); setInterval(tick, 1000);
+    paint();
+  })();
+</script>
+
+<style is:global>
+  /* En esta landing no mostramos el menú ni el botón flotante: una sola acción, reservar */
+  body:has(.fs) .ch-header, body:has(.fs) #mobile-menu, body:has(.fs) .wa-bubble { display: none !important; }
+  body:has(.fs) { background: #e9e8e6 !important; }
+  /* Cuenta regresiva (se dibuja con JS, por eso va global) */
+  .fs-cd-t { font-size: 12px; font-weight: 600; text-transform: uppercase; margin-right: 2px; }
+  .fs-cd div { background: #fff; border-radius: 8px; padding: 4px 8px; text-align: center; min-width: 46px; }
+  .fs-cd strong { display: block; font-size: 17px; font-weight: 700; line-height: 1.2; }
+  .fs-cd small { font-size: 10px; color: #666; }
+  @media (min-width: 900px) { .fs-cd div { min-width: 56px; padding: 6px 10px; } .fs-cd strong { font-size: 22px; } }
+</style>
+
+<style>
+  .fs { background: #e9e8e6; color: #111; font-family: 'Poppins', sans-serif; font-weight: 300; min-height: 100vh; padding-bottom: 84px; display: flex; flex-direction: column; }
+  /* Celu: todo seguido y compacto; la reserva sube antes que las fotos */
+  .fs-hero { display: contents; }
+  .fs-text { order: 1; padding: 18px 16px 0; }
+  .fs-box { order: 2; }
+  .fs-modelo { order: 3; }
+  .fs-looks { order: 4; }
+  .fs-ig { order: 5; }
+  .fs-foot { order: 6; }
+
+  .fs-brand { margin: 0 0 8px; font-size: 11px; letter-spacing: .4em; font-weight: 600; }
+  .fs .fs-title { margin: 0; font-family: 'Poppins', sans-serif !important; font-weight: 700 !important; font-size: 50px; line-height: 1; letter-spacing: -.03em; text-transform: uppercase; color: #111; }
+  .fs .fs-title span { color: #c4262e; }
+  .fs-br { display: none; }
+  .fs-tape { order: 0; background: #111; color: #fff; white-space: nowrap; overflow: hidden; font-size: 11px; font-weight: 700; letter-spacing: .08em; padding: 7px 0; }
+  .fs-tape span { display: inline-block; animation: fs-run 18s linear infinite; }
+  @keyframes fs-run { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+  .fs-text { position: relative; }
+  .fs .fs-title { cursor: pointer; }
+  .fs-flash { position: absolute; inset: -10px -16px; background: #fff; opacity: 0; pointer-events: none; }
+  .fs-flash.go { animation: fs-fl .55s ease-out; }
+  @keyframes fs-fl { 0% { opacity: .9; } 100% { opacity: 0; } }
+  .fs-cd { display: flex; align-items: center; gap: 6px; margin-top: 10px; }
+  @media (prefers-reduced-motion: reduce) { .fs-tape span { animation: none; } }
+  .fs-head { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+  .fs-br2 { display: none; }
+  .fs-res-btn { font-family: 'Poppins', sans-serif; background: #111; color: #fff; border: 0; border-radius: 999px; padding: 11px 20px; font-weight: 700; font-size: 15px; line-height: 1.2; text-align: left; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.15); }
+  .fs-res-btn:hover { background: #c4262e; }
+  .fs-modal { position: fixed; inset: 0; z-index: 100; background: rgba(0,0,0,.6); display: flex; align-items: center; justify-content: center; padding: 12px; }
+  .fs-modal[hidden] { display: none; }
+  .fs-modal-box { background: #e9e8e6; width: 100%; max-width: 1000px; max-height: 92vh; overflow: auto; padding: 14px; border-radius: 14px; }
+  .fs-modal-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .fs-modal-t { margin: 0; font-weight: 700; font-size: 18px; text-transform: uppercase; }
+  .fs-modal-x { width: 36px; height: 36px; border: 0; border-radius: 999px; background: #111; color: #fff; font-size: 16px; cursor: pointer; }
+  .fs-modal-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+  .fs-modal-grid img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; display: block; }
+  .fs-modal-cta { margin-top: 12px; }
+  .fs-sub { margin: 6px 0 12px; font-weight: 600; font-size: 14px; line-height: 1.25; text-transform: uppercase; }
+  .fs-price { display: inline-block; background: #c4262e; color: #fff; font-weight: 700; font-size: 22px; padding: 8px 18px; white-space: nowrap; }
+  .fs-list { list-style: none; margin: 12px 0 0; padding: 0; font-size: 14px; line-height: 1.55; }
+  .fs-date { margin: 8px 0 0; font-weight: 700; color: #c4262e; text-transform: uppercase; font-size: 13px; }
+  .fs-date span { color: #111; font-weight: 600; }
+
+  .fs-box { background: #fff; padding: 16px; margin: 14px 16px 0; }
+  .fs .fs-h2 { margin: 0 0 10px; font-family: 'Poppins', sans-serif !important; font-weight: 700 !important; font-size: 18px; text-transform: uppercase; letter-spacing: -.01em; color: #111; }
+  .fs-counter-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  .fs-label { margin: 0; font-size: 14px; }
+  .fs-counter { display: flex; align-items: center; gap: 12px; }
+  .fs-counter button { width: 38px; height: 38px; border: 0; border-radius: 999px; background: #c4262e; color: #fff; font-size: 20px; line-height: 1; cursor: pointer; }
+  .fs-counter button:hover { background: #a51e25; }
+  .fs-counter span { font-size: 24px; font-weight: 700; min-width: 28px; text-align: center; }
+  .fs-rows { margin: 12px 0; border-top: 1px solid #ddd; }
+  .fs-rows strong { font-weight: 700; }
+  .fs-rows div { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #ddd; font-size: 14px; }
+  .fs-cta { display: block; text-align: center; background: #c4262e; color: #fff; font-weight: 700; font-size: 15px; text-transform: uppercase; letter-spacing: .04em; padding: 14px; text-decoration: none; border-radius: 999px; }
+  .fs-cta:hover { background: #a51e25; }
+  .fs-note { margin: 8px 0 0; font-size: 11px; color: #777; text-align: center; }
+
+  .fs-looks { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 18px 16px 0; height: 285px; }
+  .fs-looks, .fs-grid { grid-template-rows: minmax(0, 1fr); overflow: hidden; }
+  .fs .fs-looks { grid-template-rows: auto minmax(0, 1fr); }
+  .fs-refes { grid-column: 1 / -1; margin: 0 0 4px; font-weight: 700; font-size: 18px; text-transform: uppercase; letter-spacing: -.01em; }
+  .fs-looks figure { position: relative; margin: 0; min-height: 0; overflow: hidden; }
+  .fs-looks figcaption { position: absolute; left: 8px; bottom: 8px; background: #fff; color: #111; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; padding: 5px 10px; border-radius: 999px; }
+  .fs-looks img, .fs-grid img { min-height: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block; background: #fff; }
+
+  .fs-modelo { margin: 18px 16px 0; }
+  .fs-modelo .fs-h2 { font-size: 18px; }
+  .fs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; height: 150px; }
+
+  .fs-ig { display: block; margin: 18px 16px 0; text-align: center; border: 1.5px solid #c4262e; color: #c4262e; border-radius: 999px; padding: 12px 16px; font-weight: 600; font-size: 13px; text-decoration: none; }
+  .fs-ig:hover { background: #c4262e; color: #fff; }
+  .fs-foot { text-align: center; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: #777; padding: 18px 0 0; }
+
+  .fs-sticky { position: fixed; left: 12px; right: 70px; bottom: 14px; z-index: 50; text-align: center; background: #c4262e; border-radius: 999px; box-shadow: 0 6px 20px rgba(0,0,0,.18); color: #fff; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; padding: 14px; text-decoration: none; font-size: 14px; }
+
+  @media (min-width: 900px) {
+    /* Compu: texto a la izquierda, reserva a la derecha; abajo modelo, refes e IG */
+    .fs { display: grid; grid-template-columns: 1.3fr 1fr; column-gap: 48px; align-items: center; max-width: 1100px; margin: 0 auto; padding: 48px 40px 40px; min-height: 0; }
+    .fs-text { grid-column: 1; padding: 0; }
+    .fs-tape { grid-column: 1 / -1; margin: -48px -40px 40px; font-size: 13px; padding: 9px 0; }
+    .fs-box { grid-column: 2; margin: 0; padding: 32px; }
+    .fs-modelo, .fs-looks, .fs-ig, .fs-foot { grid-column: 1 / -1; }
+    .fs-brand { font-size: 13px; margin-bottom: 18px; }
+    .fs .fs-title { font-size: 96px; line-height: .95; }
+    .fs-br { display: inline; }
+    .fs-head { flex-direction: row; align-items: flex-end; gap: 18px; }
+    .fs-br2 { display: inline; }
+    .fs-res-btn { font-size: 17px; padding: 14px 22px; margin-bottom: 12px; white-space: nowrap; }
+    .fs-modal-box { padding: 24px; }
+    .fs-modal-grid { grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .fs-modal-t { font-size: 22px; }
+    .fs-sub { font-size: 22px; margin: 16px 0 20px; font-weight: 700; }
+    .fs-price { font-size: 36px; padding: 14px 24px; }
+    .fs-list { font-size: 19px; margin-top: 20px; }
+    .fs-date { font-size: 16px; margin-top: 16px; }
+    .fs .fs-h2 { font-size: 26px; margin-bottom: 16px; }
+    .fs-counter button { width: 46px; height: 46px; font-size: 22px; }
+    .fs-counter span { font-size: 30px; }
+    .fs-rows div { font-size: 16px; padding: 12px 0; }
+    .fs-cta { font-size: 16px; padding: 17px; }
+    .fs-note { font-size: 12px; }
+    .fs-modelo { margin: 56px 0 0; }
+    .fs-modelo .fs-h2 { font-size: 24px; }
+    .fs-grid { height: 340px; max-width: 760px; }
+    .fs-looks { margin: 40px 0 0; height: 560px; max-width: 760px; }
+    .fs-refes { font-size: 24px; }
+    .fs-ig { max-width: 520px; margin: 40px 0 0; font-size: 15px; padding: 14px 20px; justify-self: start; }
+    .fs-foot { text-align: left; }
+    .fs-sticky { display: none; }
+  }
+</style>

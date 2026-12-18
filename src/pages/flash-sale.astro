@@ -31,7 +31,10 @@ const money = (n: number) => '$' + n.toLocaleString('es-AR');
     <section class="fs-hero">
       <div class="fs-text">
         <p class="fs-brand">CIAVA</p>
-        <h1 class="fs-title">Flash<br class="fs-br" /> <span>Sale</span></h1>
+        <div class="fs-head">
+          <h1 class="fs-title">Flash<br class="fs-br" /> <span>Sale</span></h1>
+          <button type="button" class="fs-res-btn" id="fs-res-btn">Mirá los resultados<br class="fs-br2" /> que podés tener →</button>
+        </div>
         <p class="fs-sub">Fotos para liquidar tu stock de verano</p>
         <div class="fs-price">{money(PRECIO)} x look</div>
         <ul class="fs-list">
@@ -77,6 +80,19 @@ const money = (n: number) => '$' + n.toLocaleString('es-AR');
 
     <a class="fs-ig" id="fs-ig" href={IG} target="_blank" rel="noopener">Mirá en nuestro IG los resultados que podés tener →</a>
 
+    <div class="fs-modal" id="fs-modal" hidden>
+      <div class="fs-modal-box" role="dialog" aria-label="Resultados de nuestras producciones">
+        <div class="fs-modal-top">
+          <p class="fs-modal-t">Resultados reales</p>
+          <button type="button" class="fs-modal-x" id="fs-modal-x" aria-label="Cerrar">✕</button>
+        </div>
+        <div class="fs-modal-grid">
+          {[1,2,3,4,5,6,7,8].map((n) => <img src={`/flash-sale/resultado-${n}.jpg`} alt="Foto de una producción de CIAVA" loading="lazy" />)}
+        </div>
+        <a class="fs-cta fs-modal-cta" href="#reservar" id="fs-modal-cta">Quiero estas fotos · Reservar</a>
+      </div>
+    </div>
+
     <footer class="fs-foot">CIAVA Studio · Nordelta</footer>
     <a class="fs-sticky" href="#reservar">Reservar · {FECHA_CORTA}</a>
   </div>
@@ -106,6 +122,15 @@ const money = (n: number) => '$' + n.toLocaleString('es-AR');
     if (sticky && 'IntersectionObserver' in window) {
       new IntersectionObserver(function (es) { sticky.style.display = es[0].isIntersecting ? 'none' : ''; }).observe($('reservar'));
     }
+    // Pop-up de resultados
+    var modal = $('fs-modal');
+    function openRes() { modal.hidden = false; document.documentElement.style.overflow = 'hidden'; try { if (window.gtag) window.gtag('event', 'flashsale_resultados'); } catch (e) {} }
+    function closeRes() { modal.hidden = true; document.documentElement.style.overflow = ''; }
+    $('fs-res-btn').addEventListener('click', openRes);
+    $('fs-modal-x').addEventListener('click', closeRes);
+    $('fs-modal-cta').addEventListener('click', closeRes);
+    modal.addEventListener('click', function (e) { if (e.target === modal) closeRes(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hidden) closeRes(); });
     paint();
   })();
 </script>
@@ -131,6 +156,19 @@ const money = (n: number) => '$' + n.toLocaleString('es-AR');
   .fs .fs-title { margin: 0; font-family: 'Poppins', sans-serif !important; font-weight: 700 !important; font-size: 50px; line-height: 1; letter-spacing: -.03em; text-transform: uppercase; color: #111; }
   .fs .fs-title span { color: #c4262e; }
   .fs-br { display: none; }
+  .fs-head { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+  .fs-br2 { display: none; }
+  .fs-res-btn { font-family: 'Poppins', sans-serif; background: #111; color: #fff; border: 0; border-radius: 999px; padding: 11px 20px; font-weight: 700; font-size: 15px; line-height: 1.2; text-align: left; cursor: pointer; box-shadow: 0 4px 14px rgba(0,0,0,.15); }
+  .fs-res-btn:hover { background: #c4262e; }
+  .fs-modal { position: fixed; inset: 0; z-index: 100; background: rgba(0,0,0,.6); display: flex; align-items: center; justify-content: center; padding: 12px; }
+  .fs-modal[hidden] { display: none; }
+  .fs-modal-box { background: #e9e8e6; width: 100%; max-width: 1000px; max-height: 92vh; overflow: auto; padding: 14px; border-radius: 14px; }
+  .fs-modal-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .fs-modal-t { margin: 0; font-weight: 700; font-size: 18px; text-transform: uppercase; }
+  .fs-modal-x { width: 36px; height: 36px; border: 0; border-radius: 999px; background: #111; color: #fff; font-size: 16px; cursor: pointer; }
+  .fs-modal-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; }
+  .fs-modal-grid img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; display: block; }
+  .fs-modal-cta { margin-top: 12px; }
   .fs-sub { margin: 6px 0 12px; font-weight: 600; font-size: 14px; line-height: 1.25; text-transform: uppercase; }
   .fs-price { display: inline-block; background: #c4262e; color: #fff; font-weight: 700; font-size: 22px; padding: 8px 18px; white-space: nowrap; }
   .fs-list { list-style: none; margin: 12px 0 0; padding: 0; font-size: 14px; line-height: 1.55; }
@@ -172,13 +210,19 @@ const money = (n: number) => '$' + n.toLocaleString('es-AR');
 
   @media (min-width: 900px) {
     /* Compu: texto a la izquierda, reserva a la derecha; abajo modelo, refes e IG */
-    .fs { display: grid; grid-template-columns: 1.1fr 1fr; column-gap: 56px; align-items: center; max-width: 1100px; margin: 0 auto; padding: 48px 40px 40px; min-height: 0; }
+    .fs { display: grid; grid-template-columns: 1.3fr 1fr; column-gap: 48px; align-items: center; max-width: 1100px; margin: 0 auto; padding: 48px 40px 40px; min-height: 0; }
     .fs-text { grid-column: 1; padding: 0; }
     .fs-box { grid-column: 2; margin: 0; padding: 32px; }
     .fs-modelo, .fs-looks, .fs-ig, .fs-foot { grid-column: 1 / -1; }
     .fs-brand { font-size: 13px; margin-bottom: 18px; }
-    .fs .fs-title { font-size: 104px; line-height: .95; }
+    .fs .fs-title { font-size: 96px; line-height: .95; }
     .fs-br { display: inline; }
+    .fs-head { flex-direction: row; align-items: flex-end; gap: 18px; }
+    .fs-br2 { display: inline; }
+    .fs-res-btn { font-size: 17px; padding: 14px 22px; margin-bottom: 12px; white-space: nowrap; }
+    .fs-modal-box { padding: 24px; }
+    .fs-modal-grid { grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .fs-modal-t { font-size: 22px; }
     .fs-sub { font-size: 22px; margin: 16px 0 20px; font-weight: 700; }
     .fs-price { font-size: 36px; padding: 14px 24px; }
     .fs-list { font-size: 19px; margin-top: 20px; }

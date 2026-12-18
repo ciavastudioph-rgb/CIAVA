@@ -152,7 +152,8 @@ const money = (n: number) => '$' + n.toLocaleString('es-AR');
   .fs-note { margin: 8px 0 0; font-size: 11px; color: #777; text-align: center; }
 
   .fs-looks { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin: 14px 16px 0; height: 250px; }
-  .fs-looks img, .fs-grid img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block; background: #fff; }
+  .fs-looks, .fs-grid { grid-template-rows: minmax(0, 1fr); overflow: hidden; }
+  .fs-looks img, .fs-grid img { min-height: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block; background: #fff; }
 
   .fs-modelo { margin: 18px 16px 0; }
   .fs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; height: 150px; }
@@ -174,8 +175,7 @@ const money = (n: number) => '$' + n.toLocaleString('es-AR');
     .fs-price { font-size: 40px; padding: 16px 26px; }
     .fs-list { font-size: 20px; margin-top: 22px; }
     .fs-date { font-size: 17px; margin-top: 18px; }
-    .fs-looks { margin: 0; height: auto; }
-    .fs-looks img { height: auto; }
+    .fs-looks { margin: 0; height: 520px; }
     .fs-box { max-width: 520px; margin: 56px auto 0; padding: 36px; }
     .fs .fs-h2 { font-size: 28px; margin-bottom: 16px; }
     .fs-counter-row { flex-direction: column; align-items: flex-start; }

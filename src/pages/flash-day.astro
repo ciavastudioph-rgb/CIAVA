@@ -9,6 +9,7 @@
 import Layout from '../layouts/Layout.astro';
 import Footer from '../components/Footer.astro';
 import SplitHome from '../components/SplitHome.astro';
+import PreguntasFrecuentes from '../components/PreguntasFrecuentes.astro';
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 import { resolveImageWarn } from '../lib/images';
@@ -266,13 +267,15 @@ const datosCliente = {
     <section class="fdp-section">
       <h2 class="fdp-h2">A TENER EN CUENTA</h2>
       <ul class="fdp-cond">
-        <li>Cada look incluye hasta dos prendas (por ejemplo, arriba y abajo). Con accesorios es igual: un bolso es un look.</li>
+        <li>Cada look incluye hasta dos prendas (por ejemplo, arriba y abajo). Los accesorios se cotizan aparte.</li>
         <li>Los productos se reciben hasta 24 hs antes del shooting.</li>
         <li>Incluye una ronda de ajustes básicos (luz, foco, detalles). Los cambios extra se cobran aparte.</li>
         <li>Las fotos no se pueden modificar con IA para crear otras variantes: cada producto o color cuenta como un look.</li>
         <li>Todas las aclaraciones en un solo mensaje escrito.</li>
       </ul>
     </section>
+
+    <PreguntasFrecuentes />
 
     <!-- CIERRE -->
     <section class="fdp-final">
@@ -355,7 +358,7 @@ const datosCliente = {
                   <output data-looks>1</output>
                   <button type="button" data-step="1" aria-label="Más looks">+</button>
                 </div>
-                <p class="fdp-hint">Cada look = hasta 2 prendas o 1 accesorio.</p>
+                <p class="fdp-hint">Cada look = hasta 2 prendas. Los accesorios se cotizan aparte.</p>
                 {extra && (
                   <>
                     <p class="fdp-label">3. ¿Sumás un reel editado? <span class="fdp-opc">(opcional, aparte)</span></p>

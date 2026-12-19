@@ -37,6 +37,11 @@ const href = `https://wa.me/${numero}?text=${encodeURIComponent('¡Hola Ciava! V
     .wa-float svg { width: 22px; height: 22px; }
     .wa-bubble { max-width: 190px; padding: 8px 11px; }
   }
+  /* En las páginas con cotizador (Flash Day y Personalizada) el botón sube a la foto, así no tapa "Siguiente" */
+  @media (max-width: 899px) {
+    .wa-wrap.wa-arriba { position: absolute; top: 92px; bottom: auto; flex-direction: column-reverse; justify-content: flex-end; }
+    .wa-wrap.wa-solo .wa-bubble { display: none; } /* en la portada queda solo el botón, sin globito */
+  }
   .wa-bubble-link { display: flex; align-items: center; gap: 8px; color: #111111; font-size: 12px; line-height: 1.35; font-weight: 500; text-decoration: none; }
   .wa-mini { width: 16px; height: 16px; flex: none; }
 </style>
@@ -57,6 +62,23 @@ const href = `https://wa.me/${numero}?text=${encodeURIComponent('¡Hola Ciava! V
         bubble.classList.remove('is-visible');
         sessionStorage.setItem(KEY, '1');
       });
+    }
+    if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+    else init();
+  })();
+</script>
+<script is:inline>
+  // Mientras los botones del cotizador están abajo de la pantalla, WhatsApp va arriba; al bajar, vuelve a su esquina
+  (function () {
+    function init() {
+      var wrap = document.getElementById('wa-wrap'), nav = document.querySelector('.cs-inline .cs-nav');
+      var hero = document.querySelector('.cs-split');
+      if (wrap && hero && 'IntersectionObserver' in window) new IntersectionObserver(function (es) { wrap.classList.toggle('wa-solo', es[0].isIntersecting); }, { threshold: 0.15 }).observe(hero);
+      if (!wrap || !nav) return;
+      function ubicar() { wrap.classList.toggle('wa-arriba', nav.getBoundingClientRect().bottom > window.innerHeight - 90); }
+      window.addEventListener('scroll', ubicar, { passive: true });
+      window.addEventListener('resize', ubicar);
+      ubicar();
     }
     if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
     else init();

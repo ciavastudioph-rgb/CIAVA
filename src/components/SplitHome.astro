@@ -145,7 +145,13 @@ const inline = modo !== 'split';
   .cs-date img { width: 96px; height: 96px; border-radius: 48px; object-fit: cover; object-position: center 30%; max-width: none; }
   a.cs-date { text-decoration: none; box-sizing: border-box; }
   .cs-date-ph { width: 96px; height: 96px; border-radius: 48px; display: flex; align-items: center; justify-content: center; background: #d6af88; color: #111; font-size: 34px; font-weight: 700; }
-  .cs-date .cs-date-sale { background: #F6E7B4; color: #2b2410; border-color: #F6E7B4; }
+  .cs-flow a.cs-sale { background: #e3e1dc; color: #111; border-color: #e3e1dc; align-items: flex-start; text-align: left; gap: 7px; padding: 14px; }
+  .cs-sale-t { font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-size: 36px; line-height: .9; letter-spacing: -.05em; text-transform: uppercase; }
+  .cs-sale-t b { font-weight: 400; color: #c4262e; }
+  .cs-flow a.cs-sale img { width: 100%; height: 104px; border-radius: 0; object-position: center 12%; }
+  .cs-sale-p { align-self: stretch; box-sizing: border-box; background: #c4262e; color: #fff; font-size: 14px; font-weight: 700; text-align: center; padding: 7px 4px; white-space: nowrap; }
+  .cs-sale .cs-date-d { color: #c4262e; }
+  .cs-sale-l { font-size: 13px; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
   .cs-date-d { font-size: 17px; font-weight: 700; line-height: 1.25; }
   .cs-date-s { font-size: 13px; opacity: .75; }
   .cs-date-c { font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; padding: 6px 12px; border-radius: 999px; border: 1px solid currentColor; }
@@ -204,7 +210,7 @@ const inline = modo !== 'split';
   /* ================= CONFIG ================= */
   var FECHAS = [
 // Flash Sale: lleva a su propia página (tiene otro precio y otra seña)
-    { id: 'd3', dia: '2026-12-28', fecha: 'Lunes 28/12', modelo: 'Sofi', locacion: 'Estudio', link: '/flash-sale', titulo: 'Flash Sale', precio: '$30.000 por look', foto: '/split/modelo-sofi.jpg' },
+    { id: 'd3', dia: '2026-12-28', fecha: 'Lunes 28/12', modelo: 'Sofi', locacion: 'Estudio', link: '/flash-sale', precio: '$30.000 x look', foto: '/flash-sale/sofi-3.jpg' },
     // "tramos": precios propios de la fecha [desde cuántos looks, solo fotos, fotos + video]. Sin "tramos" usa PRECIO
     { id: 'd4', dia: '2027-01-13', fecha: 'Miércoles 13/01', entrega: 'martes 12/01', modelo: 'Mica', locacion: 'Especial', cupos: 'Cupos disponibles', deco: false, foto: '/split/modelo-mica.jpg',
       tramos: [[1, 45000, 50000], [8, 35000, 45000], [15, 30000, 35000]], nota: 'Incluye modelo, fotógrafa, estilista, make up y peinado. Joyería: cotización aparte.' }
@@ -285,8 +291,9 @@ const inline = modo !== 'split';
       '<p class="cs-muted">Solo fotos: <strong style="color:#fff">' + money(p.pF) + '</strong> por look · Fotos + video: <strong style="color:#fff">' + money(p.pV) + '</strong> por look</p>';
     if (S.step === 2) return '<h2>Elegí la fecha</h2><div class="cs-dates">' + FECHAS.map(function (f) {
         var img = f.foto ? '<img src="' + f.foto + '" alt="Modelo ' + esc(f.modelo) + '">' : '<span class="cs-date-ph" aria-hidden="true">' + esc(f.modelo.charAt(0)) + '</span>';
-        if (f.link) return '<a class="cs-date" href="' + f.link + '">' + img + '<span class="cs-date-d">' + esc(f.fecha) + '</span><span class="cs-date-s">Modelo: ' + esc(f.modelo) + '</span><span class="cs-date-s">Locación: ' + esc(f.locacion) + '</span>' +
-          '<span class="cs-date-c cs-date-sale">' + esc(f.titulo) + '</span><span class="cs-date-x">' + esc(f.precio) + ' →</span></a>';
+        // Tarjeta del Flash Sale: misma estética que su flyer
+        if (f.link) return '<a class="cs-date cs-sale" href="' + f.link + '"><span class="cs-sale-t">Flash<br><b>Sale</b></span><img src="' + f.foto + '" alt="Modelo ' + esc(f.modelo) + '">' +
+          '<span class="cs-sale-p">' + esc(f.precio) + '</span><span class="cs-date-d">' + esc(f.fecha) + '</span><span class="cs-date-s">Modelo: ' + esc(f.modelo) + '</span><span class="cs-sale-l">Ver Flash Sale →</span></a>';
         return '<button type="button" class="cs-date' + (f.id === S.date ? ' on' : '') + '" data-act="date" data-val="' + f.id + '">' + img +
           '<span class="cs-date-d">' + esc(f.fecha) + '</span><span class="cs-date-s">Modelo: ' + esc(f.modelo) + '</span><span class="cs-date-s">Locación: ' + esc(f.locacion) + '</span>' +
           '<span class="cs-date-c">' + esc(f.cupos) + '</span>' + (f.deco ? '<span class="cs-date-x">Opcional: deco fiestas ✨</span>' : '') + '</button>';

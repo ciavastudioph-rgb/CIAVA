@@ -64,7 +64,27 @@ const inline = modo !== 'split';
   <div class="cs-modal" id="cs-modal" hidden></div>
 </div>
 
+<!-- Fotos de la locación: se abre desde cualquier elemento con data-loc="foto1,foto2" (al pasar el mouse o al tocar) -->
+<div class="loc-view" id="loc-view" role="dialog" aria-label="Fotos de la locación" hidden>
+  <div class="loc-box">
+    <button type="button" class="loc-x" id="loc-x" aria-label="Cerrar">✕</button>
+    <div class="loc-imgs" id="loc-imgs"></div>
+  </div>
+</div>
+
 <style is:global>
+  .loc-view { position: fixed; inset: 0; z-index: 10020; background: rgba(0,0,0,.65); display: flex; align-items: center; justify-content: center; padding: 14px; }
+  .loc-view[hidden] { display: none; }
+  .loc-box { position: relative; max-height: 92vh; display: flex; overflow: hidden; background: #fff; border-radius: 16px; padding: 10px; width: min(460px, 100%); box-sizing: border-box; }
+  .loc-imgs { display: grid; gap: 10px; width: 100%; overflow-y: auto; align-content: start; }
+  .loc-imgs img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; border-radius: 8px; background: #eee; }
+  .loc-x { position: absolute; top: 16px; right: 16px; z-index: 2; width: 40px; height: 40px; border: 0; border-radius: 20px; background: #111; color: #fff; font-size: 16px; cursor: pointer; }
+  @media (min-width: 768px) { .loc-box { width: min(1000px, 94vw, 140vh); } .loc-imgs { grid-template-columns: 1fr 1fr; } }
+  /* Vista previa al pasar el mouse: no tapa los clics */
+  .loc-view.is-hover { inset: auto; background: none; padding: 0; pointer-events: none; animation: cs-fade .25s ease both; }
+  .loc-view.is-hover .loc-box { width: 560px; padding: 8px; box-shadow: 0 20px 60px rgba(0,0,0,.45); }
+  .loc-view.is-hover .loc-x { display: none; }
+  .loc-link { cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
   .cs, .cs-flow { font-family: 'Manrope', system-ui, sans-serif; color: #fff; }
   .cs { position: relative; margin-top: 76px; height: calc(100svh - 76px); min-height: 560px; background: #0a0a0a; overflow: hidden; }
   @media (min-width: 768px) { .cs { margin-top: 49px; height: calc(100vh - 49px); } }
@@ -155,6 +175,7 @@ const inline = modo !== 'split';
   .cs-date-d { font-size: 17px; font-weight: 700; line-height: 1.25; }
   .cs-date-s { font-size: 13px; opacity: .75; }
   .cs-date-c { font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; padding: 6px 12px; border-radius: 999px; border: 1px solid currentColor; }
+  .cs-date-loc { opacity: 1; font-weight: 600; line-height: 1.5; padding: 4px 8px; }
   .cs-date-x { font-size: 13px; font-weight: 500; }
   .cs-textlink { align-self: flex-start; background: none; border: 0; padding: 4px 0; color: #fff; font: 15px 'Manrope', sans-serif; text-decoration: underline; text-underline-offset: 4px; cursor: pointer; text-align: left; }
   .cs-sep { display: flex; flex-direction: column; gap: 14px; padding-top: 24px; border-top: 1px solid rgba(255,255,255,.15); }
@@ -205,6 +226,40 @@ const inline = modo !== 'split';
   }
 </style>
 
+<script is:inline>
+(function () {
+  var view = document.getElementById('loc-view'), imgs = document.getElementById('loc-imgs'), abierto = false;
+  if (!view) return;
+  document.body.appendChild(view);
+  var hover = window.matchMedia('(hover: hover) and (min-width: 768px)');
+  function pintar(t) { imgs.innerHTML = t.getAttribute('data-loc').split(',').map(function (s) { return '<img src="' + s + '" alt="Espacios de la locación">'; }).join(''); }
+  function cerrar() { view.hidden = true; view.className = 'loc-view'; view.style.left = view.style.top = ''; abierto = false; }
+  function abrir(t) { cerrar(); pintar(t); view.hidden = false; abierto = true; try { if (window.gtag) window.gtag('event', 'ver_locacion', { pagina: location.pathname }); } catch (e) {} }
+  var trig = function (e) { return e.target.closest && e.target.closest('[data-loc]'); };
+  document.addEventListener('click', function (e) {
+    var t = trig(e);
+    if (t) { e.preventDefault(); e.stopPropagation(); abrir(t); return; }
+    if (abierto && (e.target === view || e.target.closest('#loc-x'))) { e.stopPropagation(); cerrar(); }
+  }, true);
+  document.addEventListener('keydown', function (e) {
+    if (abierto && e.key === 'Escape') { e.stopPropagation(); cerrar(); return; }
+    var t = trig(e);
+    if (t && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); e.stopPropagation(); abrir(t); }
+  }, true);
+  document.addEventListener('mouseover', function (e) {
+    var t = trig(e);
+    if (abierto || !hover.matches) return;
+    if (!t) { if (!view.hidden) cerrar(); return; }
+    if (!view.hidden) return;
+    pintar(t); view.className = 'loc-view is-hover'; view.hidden = false;
+    var r = t.getBoundingClientRect(), w = 560, h = view.offsetHeight;
+    view.style.left = Math.max(12, Math.min(innerWidth - w - 12, r.left + r.width / 2 - w / 2)) + 'px';
+    view.style.top = (r.top > h + 20 ? r.top - h - 10 : Math.max(12, Math.min(innerHeight - h - 12, r.bottom + 10))) + 'px';
+  });
+  window.addEventListener('scroll', function () { if (!abierto && !view.hidden) cerrar(); }, { passive: true });
+})();
+</script>
+
 <script is:inline define:vars={{ numero, modo }}>
 (function () {
   /* ================= CONFIG ================= */
@@ -213,7 +268,7 @@ const inline = modo !== 'split';
     { id: 'd3', dia: '2026-12-28', fecha: 'Lunes 28/12', modelo: 'Sofi', locacion: 'Estudio', link: '/flash-sale', precio: '$30.000 x look', foto: '/flash-sale/sofi-3.jpg' },
     // "tramos": precios propios de la fecha [desde cuántos looks, solo fotos, fotos + video]. Sin "tramos" usa PRECIO
     { id: 'd4', dia: '2027-01-13', fecha: 'Miércoles 13/01', entrega: 'martes 12/01', modelo: 'Mica', locacion: 'Especial', cupos: 'Cupos disponibles', deco: false, foto: '/split/modelo-mica.jpg',
-      tramos: [[1, 45000, 50000], [8, 35000, 45000], [15, 30000, 35000]], nota: 'Incluye modelo, fotógrafa, estilista, make up y peinado. Joyería: cotización aparte.' }
+      tramos: [[1, 45000, 50000], [8, 35000, 45000], [15, 30000, 35000]], collages: ['/split/locacion-1.jpg', '/split/locacion-2.jpg'], nota: 'Incluye modelo, fotógrafa, estilista, make up y peinado. Joyería: cotización aparte.' }
   ];
   var PRECIO = { foto: 50000, video: 60000, fotoVolumen: 40000, videoVolumen: 50000, volumenDesde: 8, reel: 45000, sena: 0.3, produDesde: '$300.000' };
   var DIRECCION = 'Barrio Alisos, Nordelta';
@@ -295,7 +350,8 @@ const inline = modo !== 'split';
         if (f.link) return '<a class="cs-date cs-sale" href="' + f.link + '"><span class="cs-sale-t">Flash<br><b>Sale</b></span><img src="' + f.foto + '" alt="Modelo ' + esc(f.modelo) + '">' +
           '<span class="cs-sale-p">' + esc(f.precio) + '</span><span class="cs-date-d">' + esc(f.fecha) + '</span><span class="cs-date-s">Modelo: ' + esc(f.modelo) + '</span><span class="cs-sale-l">Ver Flash Sale →</span></a>';
         return '<button type="button" class="cs-date' + (f.id === S.date ? ' on' : '') + '" data-act="date" data-val="' + f.id + '">' + img +
-          '<span class="cs-date-d">' + esc(f.fecha) + '</span><span class="cs-date-s">Modelo: ' + esc(f.modelo) + '</span><span class="cs-date-s">Locación: ' + esc(f.locacion) + '</span>' +
+          '<span class="cs-date-d">' + esc(f.fecha) + '</span><span class="cs-date-s">Modelo: ' + esc(f.modelo) + '</span>' +
+          (f.collages ? '<span class="cs-date-s cs-date-loc loc-link" role="button" tabindex="0" data-loc="' + f.collages.join(',') + '">Locación: ' + esc(f.locacion) + '<br>Ver fotos</span>' : '<span class="cs-date-s">Locación: ' + esc(f.locacion) + '</span>') +
           '<span class="cs-date-c">' + esc(f.cupos) + '</span>' + (f.deco ? '<span class="cs-date-x">Opcional: deco fiestas ✨</span>' : '') + '</button>';
       }).join('') + (RESERVABLES.length ? '' : '<p class="cs-muted">Por ahora no hay otras fechas abiertas. Dejanos tus datos y te avisamos apenas salgan las próximas.</p>') + '</div><p class="cs-muted" style="font-size:13px">Las prendas se entregan hasta 1 día antes en el estudio.' + (d.nota ? '<br>' + esc(d.nota) : '') + '</p>' +
       '<button type="button" class="cs-textlink" data-act="notify">¿Ninguna fecha te queda bien? Avisame de las próximas</button>';

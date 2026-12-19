@@ -183,10 +183,14 @@
 			"instagram": "",
 			"estado": "disponible",
 			"link": "/flash-sale",
-			"titulo": "FLASH SALE",
-			"precioTexto": "$30.000 por look · 5 fotos + 1 video",
-			"fotos": [
-				"/src/assets/images/flashday/sofi.jpg"
+			"precioTexto": "$30.000 x look",
+			"fotos": [],
+			"subtitulo": "Fotos para liquidar tu stock de verano",
+			"detalle": "5 fotos + 1 video x look · Entrega en 48 hs",
+			"fotosFlyer": [
+				"/flash-sale/sofi-1.jpg",
+				"/flash-sale/sofi-2.jpg",
+				"/flash-sale/sofi-3.jpg"
 			]
 		},
 		{

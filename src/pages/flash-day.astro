@@ -191,7 +191,11 @@ const datosCliente = {
                   <span class="fdp-card-ph">CIAVA</span>
                 )}
                 <div class="fdp-date"><span>{j.dia}</span><strong>{j.num}</strong><span>{j.mes}</span></div>
-                {j.etiqueta ? (
+                {j.collages ? (
+          <span class="fdp-card-tag fdp-tag-loc" role="button" tabindex="0" data-loc={j.collages.join(',')}>
+            {j.etiqueta} <small>📸 Ver fotos</small>
+          </span>
+        ) : j.etiqueta ? (
           <span class="fdp-card-tag">
             {j.etiqueta}
             {j.fotosLocacion && j.fotosLocacion.length > 0 && <small class="fdp-card-tag-hint">📸 ¡Mirá más fotos de la locación!</small>}
@@ -318,6 +322,7 @@ const datosCliente = {
               </a>
             )}
             <span class={`fdp-chip ${j.estado.clase}`}>{j.estado.texto}</span>
+            {j.collages && <p class="fdp-loc-p"><span class="loc-link" role="button" tabindex="0" data-loc={j.collages.join(',')}>📸 Ver fotos de la locación</span></p>}
 
             {j.completo ? (
               <div class="fdp-full">
@@ -572,6 +577,9 @@ const datosCliente = {
   .fdp-ejemplo-preview video { width: 100%; height: 100%; object-fit: cover; display: block; }
   .fdp-ver-ejemplo:hover .fdp-ejemplo-preview, .fdp-ver-ejemplo:focus-within .fdp-ejemplo-preview { opacity: 1; visibility: visible; transform: translateY(0); }
   .fdp-card-tag { position: absolute; left: 0; right: 0; bottom: 0; background: rgba(17,17,17,.82); color: #ffffff; font-size: 11px; font-weight: 700; letter-spacing: .1em; text-align: center; padding: 8px 10px; }
+  .fdp-tag-loc { padding: 13px 10px; cursor: pointer; }
+  .fdp-tag-loc small { font-size: 12px; font-weight: 600; letter-spacing: .02em; text-decoration: underline; text-underline-offset: 3px; margin-left: 6px; }
+  .fdp-loc-p { margin: 14px 0 0; font-size: 14px; font-weight: 600; }
   .fdp-card-tag-hint { display: block; font-size: 9.5px; font-weight: 500; letter-spacing: .02em; margin-top: 4px; opacity: .9; }
   .fdp-card-tematica { margin: 6px 0 0; font-size: 12px; font-weight: 600; color: #b5451b; }
   .fdp-modal-tematica { margin: 4px 0 0; font-size: 13px; font-weight: 600; color: #b5451b; }
@@ -583,7 +591,7 @@ const datosCliente = {
   .fdp-notas li { font-size: 12px; color: #555555; line-height: 1.5; padding-left: 16px; position: relative; }
   .fdp-notas li::before { content: '•'; position: absolute; left: 0; color: #b08a63; font-weight: 700; }
   .fdp-opt-txt small.fdp-tiers { display: block; margin-top: 2px; color: #b08a63; font-weight: 600; }
-  @media (max-width: 767px) { .fdp-card-tag { font-size: 10px; padding: 7px 8px; } .fdp-card-ig { top: 10px; right: 10px; font-size: 10px; } }
+  @media (max-width: 767px) { .fdp-card-tag:not(.fdp-tag-loc) { font-size: 10px; padding: 7px 8px; } .fdp-card-ig { top: 10px; right: 10px; font-size: 10px; } }
 </style>
 
 <script is:inline>

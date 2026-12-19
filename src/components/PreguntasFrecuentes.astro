@@ -1,0 +1,75 @@
+---
+/**
+ * Preguntas frecuentes (página Flash Day). PARA EDITAR: cambiá los textos de la lista "preguntas".
+ * También les pasa a Google y a las IAs las preguntas, las próximas fechas y los precios (no se ve en la página).
+ */
+import settings from '../data/settings.json';
+import data from '../data/flashdays.json';
+const numero = (settings.contact.whatsapp || '').replace(/[^\d]/g, '');
+
+const preguntas = [
+  { p: '¿Cuánto sale una sesión de fotos para mi marca?', r: 'El Flash Day arranca en $45.000 por look y baja a partir de 8 looks. Si querés una producción solo para tu marca, arranca en $300.000.' },
+  { p: '¿Qué es un Flash Day?', r: 'Una jornada compartida: una modelo, un equipo y varias marcas. Pagás solo por los looks que mandás y, al compartir, tenés resultados excelentes a menor costo, sin perder la identidad de tu marca.' },
+  { p: '¿Qué cuenta como un look?', r: 'Hasta 2 prendas, por ejemplo remera y pantalón. Los accesorios se cotizan aparte: como son productos más chicos, armamos combos para que te resulte más accesible.' },
+  { p: '¿Qué incluye?', r: 'Modelo, fotógrafa, estilismo y hasta 10 fotos editadas por look. Podés sumar video de todos los looks, y reels editados por $45.000 cada uno.' },
+  { p: 'Mi marca es del interior, ¿puedo participar?', r: 'Sí. Nos mandás las prendas por correo y te las devolvemos de la misma forma.' },
+  { p: '¿Cómo les hago llegar la ropa?', r: 'En una caja cerrada, hasta un día antes de la jornada, en Nordelta. Puede ser por moto, comisionista o correo. Los envíos, de ida y de vuelta, los paga la marca.' },
+  { p: '¿Puedo ir a la sesión?', r: 'Al Flash Day no: son muchas marcas en un mismo día y sería imposible recibir a todos. La idea también es que puedas delegar fácil, contándonos bien en detalle lo que necesitás. En la producción personalizada sí, ¡te queremos ahí!' },
+  { p: '¿En cuánto tiempo recibo las fotos?', r: 'En 5 días hábiles como máximo, pero generalmente las tenemos antes. Incluye una ronda de ajustes básicos.' },
+  { p: '¿Cómo reservo y cómo se paga?', r: 'Reservás por WhatsApp con una seña del 30%, que no es reembolsable si cancelás. El resto se abona el día de las fotos. Si la necesitás, hacemos factura C.' },
+  { p: '¿Usan inteligencia artificial en las fotos?', r: 'No. Trabajamos con modelos reales, en espacios reales.' },
+];
+
+// ===== Datos para Google y las IAs =====
+const hoy = new Date(); hoy.setHours(0, 0, 0, 0);
+const pesos = (t: string) => Number((String(t).match(/\$([\d.]+)/)?.[1] || '0').replace(/\./g, ''));
+const eventos = (data.jornadas as any[])
+  .filter((j) => new Date(`${j.fecha}T23:59:59-03:00`) >= hoy && j.estado !== 'completo')
+  .map((j) => ({
+    '@type': 'Event',
+    name: j.link ? `Flash Sale de CIAVA Studio · modelo ${j.modelo}` : `Flash Day de CIAVA Studio · modelo ${j.modelo}`,
+    description: j.link ? `Jornada de fotos para marcas que liquidan stock de verano. ${j.detalle}.` : 'Jornada de fotos compartida para marcas: una modelo, un equipo y varias marcas. Hasta 10 fotos editadas por look.',
+    startDate: j.fecha,
+    eventStatus: 'https://schema.org/EventScheduled',
+    eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+    location: { '@type': 'Place', name: j.link ? 'CIAVA Studio' : 'Locación especial', address: { '@type': 'PostalAddress', addressRegion: 'Buenos Aires', addressCountry: 'AR', ...(j.link ? { addressLocality: 'Nordelta' } : {}) } },
+    organizer: { '@type': 'Organization', name: 'CIAVA Studio', url: 'https://ciavastudio.com' },
+    offers: (j.link ? [{ nombre: '5 fotos + 1 video por look', precio: pesos(j.precioTexto) }] : (j.packs || []).map((p: any) => ({ nombre: `${p.nombre}, por look`, precio: p.tramos?.[0]?.precio ?? p.precio })))
+      .map((o: any) => ({ '@type': 'Offer', name: o.nombre, price: o.precio, priceCurrency: 'ARS', availability: 'https://schema.org/InStock', url: `https://ciavastudio.com${j.link || '/flash-day/'}` })),
+  }));
+const esquema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'FAQPage', mainEntity: preguntas.map((q) => ({ '@type': 'Question', name: q.p, acceptedAnswer: { '@type': 'Answer', text: q.r } })) },
+    ...eventos,
+  ],
+};
+---
+
+<section class="faq" id="preguntas">
+  <h2 class="fdp-h2">PREGUNTAS FRECUENTES</h2>
+  <div class="faq-list">
+    {preguntas.map((q) => (
+      <details class="faq-item">
+        <summary>{q.p}</summary>
+        <p>{q.r}</p>
+      </details>
+    ))}
+  </div>
+  <p class="faq-nota">El Flash Sale tiene otras condiciones: <a href="/flash-sale">miralas acá</a>. ¿Te quedó otra duda? <a href={`https://wa.me/${numero}?text=${encodeURIComponent('¡Hola Ciava! Vengo de la web 🌐 Tengo una duda: ')}`} target="_blank" rel="noopener">Escribinos</a>.</p>
+</section>
+<script type="application/ld+json" is:inline set:html={JSON.stringify(esquema).replace(/</g, '\\u003c')}></script>
+
+<style is:global>
+  .faq { max-width: 760px; margin: 0 auto; padding: 72px 24px 8px; scroll-margin-top: 60px; }
+  .faq-list { margin-top: 24px; border-top: 1px solid #dddddd; }
+  .faq-item { border-bottom: 1px solid #dddddd; }
+  .faq-item summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 18px 0; font-size: 16px; font-weight: 600; line-height: 1.35; color: #111111; }
+  .faq-item summary::-webkit-details-marker { display: none; }
+  .faq-item summary::after { content: '+'; font-size: 24px; font-weight: 400; line-height: 1; flex: none; }
+  .faq-item[open] summary::after { content: '−'; }
+  .faq-item p { margin: 0; padding: 0 32px 20px 0; font-size: 15px; line-height: 1.6; color: #444444; }
+  .faq-nota { margin: 20px 0 0; font-size: 14px; line-height: 1.6; color: #666666; }
+  .faq-nota a { color: #111111; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+  @media (max-width: 767px) { .faq { padding-top: 52px; } }
+</style>

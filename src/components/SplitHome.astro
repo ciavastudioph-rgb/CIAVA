@@ -337,9 +337,9 @@ const inline = modo !== 'split';
 
   function stepFlash() {
     var p = prices(), d = curDate();
-    if (S.step === 1) return '<h2>¿Cuántos looks o productos?</h2>' +
+    if (S.step === 1) return '<h2>¿Cuántos looks?</h2>' +
       '<div style="display:flex;flex-direction:column;gap:8px"><p style="color:#e5e5e5;font-size:16px;line-height:1.5">Cada look incluye hasta 2 prendas, por ejemplo remera y pantalón.</p>' +
-      '<p class="cs-muted">¿Vendés accesorios o productos, como carteras? Cada producto cuenta como un look. No hace falta que tengas ropa para combinarlo: nosotras nos encargamos del estilismo.</p></div>' +
+      '<p class="cs-muted">¿Vendés accesorios? Se cotizan aparte, con combos más accesibles. <a href="' + wa('¡Hola Ciava! Vengo de la web 🌐 Vendo accesorios, ¿me cotizan un combo para el Flash Day?') + '" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline;text-underline-offset:3px">Pedí tu combo</a></p></div>' +
       '<div class="cs-stepper"><button type="button" class="cs-round" data-act="looks" data-val="-1" aria-label="Un look menos">−</button><span class="cs-num">' + S.looks + '</span>' +
       '<button type="button" class="cs-round" data-act="looks" data-val="1" aria-label="Un look más">+</button>' +
       '<p class="cs-bubble">' + (p.bulk ? '¡Precio mejorado! 🎉' : '') + (p.prox ? (p.bulk ? ' Y desde ' : '¡Desde ') + p.prox[0] + ' looks, cada uno te queda desde ' + money(p.prox[1]) + (p.bulk ? '.' : '! 😉') : '') + '</p></div>' +
@@ -377,8 +377,8 @@ const inline = modo !== 'split';
       '<div class="cs-total"><span>Total</span><strong>' + money(p.total) + '</strong></div></div>' +
       '<div class="cs-boxes"><div class="cs-box"><span class="cs-label">Qué recibís</span><span>Hasta 10 fotos editadas por look.</span>' +
       (S.video ? '<span>Clips de todos los looks en un solo video.</span>' : '') + '<span>Entrega en 5 días hábiles como máximo.</span></div>' +
-      '<div class="cs-box"><span class="cs-label">Tus prendas</span><span>Tienen que llegar hasta el ' + esc(d.entrega || '') + ', un día antes.</span><span>' + esc(DIRECCION) + '.</span></div></div>' +
-      '<p class="cs-yellow">Para asegurar tu cupo se abona una seña del ' + Math.round(PRECIO.sena * 100) + '%: <strong>' + sena + '</strong>. La seña no es reembolsable si cancelás.</p>';
+      '<div class="cs-box"><span class="cs-label">Tus prendas</span><span>Tienen que llegar hasta el ' + esc(d.entrega || '') + ', un día antes.</span><span>' + esc(DIRECCION) + '.</span><span>Los envíos los paga la marca.</span></div></div>' +
+      '<p class="cs-yellow">Para asegurar tu cupo se abona una seña del ' + Math.round(PRECIO.sena * 100) + '%: <strong>' + sena + '</strong>. La seña no es reembolsable si cancelás. El resto se abona el día de las fotos.</p>';
   }
   function flashMsg() {
     var p = prices(), d = curDate();

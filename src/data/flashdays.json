@@ -15,7 +15,7 @@
 	],
 	"extra": {
 		"nombre": "Reel editado",
-		"precio": 50000,
+		"precio": 45000,
 		"descripcion": "Elegís la música, el texto, transiciones simples y qué looks salen en el reel."
 	},
 	"jornadas": [
@@ -174,6 +174,74 @@
 			],
 			"fotos": [
 				"/src/assets/images/flashday/vickyypaleo.jpg"
+			]
+		},
+		{
+			"fecha": "2026-12-28",
+			"horario": "",
+			"modelo": "SOFI",
+			"instagram": "",
+			"estado": "disponible",
+			"link": "/flash-sale",
+			"titulo": "FLASH SALE",
+			"precioTexto": "$30.000 por look · 5 fotos + 1 video",
+			"fotos": [
+				"/src/assets/images/flashday/sofi.jpg"
+			]
+		},
+		{
+			"fecha": "2027-01-13",
+			"horario": "",
+			"modelo": "MICA",
+			"instagram": "",
+			"estado": "disponible",
+			"etiqueta": "LOCACIÓN ESPECIAL",
+			"packs": [
+				{
+					"nombre": "Pack Foto",
+					"unidad": "por look/producto",
+					"descripcion": "Hasta 10 fotos editadas por look o producto.",
+					"tramos": [
+						{
+							"hasta": 7,
+							"precio": 45000
+						},
+						{
+							"hasta": 14,
+							"precio": 35000
+						},
+						{
+							"hasta": null,
+							"precio": 30000
+						}
+					]
+				},
+				{
+					"nombre": "Pack Foto & Video",
+					"unidad": "por look/producto",
+					"descripcion": "Hasta 10 fotos editadas por look + un video largo con clips de todos tus looks.",
+					"tramos": [
+						{
+							"hasta": 7,
+							"precio": 50000
+						},
+						{
+							"hasta": 14,
+							"precio": 45000
+						},
+						{
+							"hasta": null,
+							"precio": 35000
+						}
+					]
+				}
+			],
+			"fotos": [
+				"/src/assets/images/flashday/mica-1.jpg"
+			],
+			"notas": [
+				"Joyería: cotización aparte.",
+				"Todo incluido: modelo, fotógrafa, estilista, make up & peinado."
 			]
 		}
 	]

@@ -37,7 +37,7 @@ for (let k = 0; k < Math.max(vids.length, extras.length); k++) {
 
 const numero = (settings.contact.whatsapp || '').replace(/[^\d]/g, '');
 const waLink = (msg: string) => `https://wa.me/${numero}?text=${encodeURIComponent(msg)}`;
-const linkPersonalizado = waLink('¡Hola Ciava! Quiero algo personalizado para mi marca, ¿me cotizan? 😊');
+const linkPersonalizado = waLink('¡Hola Ciava! Quiero algo personalizado para mi marca, ¿me cotizan?');
 ---
 
 {config.activo && (

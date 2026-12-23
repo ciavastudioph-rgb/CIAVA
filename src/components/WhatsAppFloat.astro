@@ -8,7 +8,7 @@
 import settings from '../data/settings.json';
 
 const numero = (settings.contact.whatsapp || '').replace(/[^\d]/g, '');
-const href = `https://wa.me/${numero}?text=${encodeURIComponent('¡Hola Ciava! Vengo de la web 🌐 Quería hacerles una consulta 😊')}`;
+const href = `https://wa.me/${numero}?text=${encodeURIComponent('¡Hola Ciava! Vengo de la web. Quería hacerles una consulta')}`;
 ---
 
 <div class="wa-wrap" id="wa-wrap">

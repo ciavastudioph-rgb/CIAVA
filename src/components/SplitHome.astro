@@ -339,7 +339,7 @@ const inline = modo !== 'split';
     var p = prices(), d = curDate();
     if (S.step === 1) return '<h2>¿Cuántos looks?</h2>' +
       '<div style="display:flex;flex-direction:column;gap:8px"><p style="color:#e5e5e5;font-size:16px;line-height:1.5">Cada look incluye hasta 2 prendas, por ejemplo remera y pantalón.</p>' +
-      '<p class="cs-muted">Una cartera o un par de zapatos también es un look. ¿Vendés joyería? Se cotiza aparte, con combos más accesibles. <a href="' + wa('¡Hola Ciava! Vengo de la web 🌐 Vendo joyería, ¿me cotizan un combo para el Flash Day?') + '" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline;text-underline-offset:3px">Pedí tu combo</a></p></div>' +
+      '<p class="cs-muted">Una cartera o un par de zapatos también es un look. ¿Vendés joyería? Se cotiza aparte, con combos más accesibles. <a href="' + wa('¡Hola Ciava! Vengo de la web. Vendo joyería, ¿me cotizan un combo para el Flash Day?') + '" target="_blank" rel="noopener" style="color:#fff;text-decoration:underline;text-underline-offset:3px">Pedí tu combo</a></p></div>' +
       '<div class="cs-stepper"><button type="button" class="cs-round" data-act="looks" data-val="-1" aria-label="Un look menos">−</button><span class="cs-num">' + S.looks + '</span>' +
       '<button type="button" class="cs-round" data-act="looks" data-val="1" aria-label="Un look más">+</button>' +
       '<p class="cs-bubble">' + (p.bulk ? '¡Precio mejorado! 🎉' : '') + (p.prox ? (p.bulk ? ' Y desde ' : '¡Desde ') + p.prox[0] + ' looks, cada uno te queda desde ' + money(p.prox[1]) + (p.bulk ? '.' : '! 😉') : '') + '</p></div>' +
@@ -382,7 +382,7 @@ const inline = modo !== 'split';
   }
   function flashMsg() {
     var p = prices(), d = curDate();
-    return '¡Hola Ciava! Vengo de la web 🌐 Soy de ' + (S.brand || '[marca]') + (S.ig ? ' (' + S.ig + ')' : '') + '. Quiero confirmar mi reserva: ' + S.looks + ' looks en el Flash Day del ' + (d.fecha || 'próximo Flash Day') +
+    return '¡Hola Ciava! Vengo de la web. Soy de ' + (S.brand || '[marca]') + (S.ig ? ' (' + S.ig + ')' : '') + '. Quiero confirmar mi reserva: ' + S.looks + ' looks en el Flash Day del ' + (d.fecha || 'próximo Flash Day') +
       (S.video ? ', con video' : ', solo fotos') + (S.reels ? ', ' + S.reels + (S.reels === 1 ? ' reel editado' : ' reels editados') : '') +
       (S.deco && d.deco ? ' y deco de fiestas' : '') + '. Total ' + money(p.total) + '.';
   }
@@ -400,7 +400,7 @@ const inline = modo !== 'split';
       '<p class="cs-muted" style="font-size:14px">Es un precio de referencia. El presupuesto final lo armamos juntas por WhatsApp, según todo lo que necesite tu marca.</p>';
   }
   function produMsg() {
-    return '¡Hola Ciava! Vengo de la web 🌐 Quiero armar una produ para ' + (S.purposes.join(', ').toLowerCase() || 'mi marca') + ': ' + (S.needs.join(', ').toLowerCase() || 'a definir') +
+    return '¡Hola Ciava! Vengo de la web. Quiero armar una produ para ' + (S.purposes.join(', ').toLowerCase() || 'mi marca') + ': ' + (S.needs.join(', ').toLowerCase() || 'a definir') +
       '. Son ' + S.vol.toLowerCase() + ' looks, para ' + S.when.toLowerCase() + '.';
   }
 
@@ -460,7 +460,7 @@ const inline = modo !== 'split';
     else if (act === 'closeModal') modal.hidden = true;
     else if (act === 'sendNotify') {
       var b = ($('cs-nb').value || '[marca]'), r = ($('cs-nr').value || '[rubro]'), w = ($('cs-nw').value || '[número]');
-      window.open(wa('¡Hola Ciava! Vengo de la web 🌐 La marca ' + b + ' (' + r + ') quiere recibir las próximas fechas del Flash Day. WhatsApp: ' + w), '_blank');
+      window.open(wa('¡Hola Ciava! Vengo de la web. La marca ' + b + ' (' + r + ') quiere recibir las próximas fechas del Flash Day. WhatsApp: ' + w), '_blank');
       modal.hidden = true;
     }
   });

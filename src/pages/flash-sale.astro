@@ -8,13 +8,18 @@ import Layout from '../layouts/Layout.astro';
 import settings from '../data/settings.json';
 
 // ===== CONFIG =====
-const FECHA = 'Lunes 28 de diciembre';
-const FECHA_CORTA = '28/12';
-const PRECIO = 30000;      // por look
+// Cada fecha es una opción. Las que ya pasaron se ocultan solas en la página.
+const FECHAS = [
+  { corta: '28/12', larga: 'Lunes 28 de diciembre', dia: 'Lun', precio: 30000, modelo: 'Sofi', iso: '2026-12-28T10:00:00-03:00',
+    fotos: ['/flash-sale/sofi-1.jpg', '/flash-sale/sofi-2.jpg', '/flash-sale/sofi-3.jpg'] },
+  { corta: '7/01', larga: 'Jueves 7 de enero', dia: 'Jue', precio: 35000, modelo: '', iso: '2027-01-07T10:00:00-03:00',
+    fotos: ['/flash-sale/enero-1.jpg', '/flash-sale/enero-2.jpg', '/flash-sale/enero-3.jpg'] },
+];
 const SENA = 0.5;          // 50% de seña
-const MODELO = 'Sofi';
-const FECHA_ISO = '2026-12-28T10:00:00-03:00'; // para la cuenta regresiva
 // ==================
+const PRIMERA = FECHAS[0];
+const PRECIO = Math.min(...FECHAS.map((f) => f.precio));
+const textoFechas = FECHAS.map((f) => f.corta).join(' y ');
 
 const numero = (settings.contact.whatsapp || '').replace(/[^\d]/g, '');
 const IG = settings.contact.instagramUrl || 'https://www.instagram.com/ciavastudio/';
@@ -23,7 +28,7 @@ const money = (n: number) => '$' + n.toLocaleString('es-AR');
 
 <Layout
   title="Flash Sale · Fotos para liquidar tu stock de verano | CIAVA Studio"
-  description={`${money(PRECIO)} por look. 5 fotos + 1 video, entrega en 48 hs. Fotógrafa, modelo, estilismo y estudio incluidos. ${FECHA}.`}
+  description={`Dos fechas: ${FECHAS.map((f) => f.corta + ' a ' + money(f.precio) + ' por look').join(' o ')}. 5 fotos + 1 video, entrega en 48 hs. Modelo, estilismo y estudio incluidos.`}
 >
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -38,13 +43,13 @@ const money = (n: number) => '$' + n.toLocaleString('es-AR');
           <button type="button" class="fs-res-btn" id="fs-res-btn">Mirá los resultados<br class="fs-br2" /> que podés tener →</button>
         </div>
         <p class="fs-sub">Fotos para liquidar tu stock de verano</p>
-        <div class="fs-price">{money(PRECIO)} x look</div>
+        <div class="fs-price" id="fs-price">Desde {money(PRECIO)} x look</div>
         <ul class="fs-list">
           <li>5 fotos + 1 video por look</li>
           <li>Entrega en 48 hs</li>
           <li>Incluye fotógrafa, modelo, estilismo y estudio</li>
         </ul>
-        <p class="fs-date">{FECHA} · <span>Cupos limitados</span></p>
+        <p class="fs-date" id="fs-date">{FECHAS.length > 1 ? `${FECHAS.length} fechas: ${textoFechas}` : PRIMERA.larga} · <span>Cupos limitados</span></p>
         <div class="fs-cd" id="fs-cd" aria-label="Cuenta regresiva al Flash Sale"></div>
         <div class="fs-flash" id="fs-flash" aria-hidden="true"></div>
       </div>
@@ -57,6 +62,16 @@ const money = (n: number) => '$' + n.toLocaleString('es-AR');
 
     <section class="fs-box" id="reservar">
       <h2 class="fs-h2">Reservá tu lugar</h2>
+      <p class="fs-label fs-label-f">Elegí la fecha</p>
+      <div class="fs-fechas" id="fs-fechas" role="radiogroup" aria-label="Fecha del Flash Sale">
+        {FECHAS.map((f, i) => (
+          <button type="button" class="fs-op" role="radio" aria-checked={i === 0 ? 'true' : 'false'} data-i={i}>
+            <span class="fs-op-d">{f.dia} {f.corta}</span>
+            <span class="fs-op-p">{money(f.precio)} x look</span>
+            <span class="fs-op-m">{f.modelo ? 'Modelo: ' + f.modelo : 'Modelo nueva'}</span>
+          </button>
+        ))}
+      </div>
       <div class="fs-counter-row">
         <p class="fs-label">¿Cuántos looks?</p>
         <div class="fs-counter">
@@ -75,11 +90,9 @@ const money = (n: number) => '$' + n.toLocaleString('es-AR');
     </section>
 
     <section class="fs-modelo">
-      <h2 class="fs-h2">Modelo de la fecha: {MODELO}</h2>
-      <div class="fs-grid">
-        <img src="/flash-sale/sofi-1.jpg" alt={`Modelo ${MODELO}`} />
-        <img src="/flash-sale/sofi-2.jpg" alt={`Modelo ${MODELO}`} />
-        <img src="/flash-sale/sofi-3.jpg" alt={`Modelo ${MODELO}`} />
+      <h2 class="fs-h2" id="fs-mod-t">Modelo del {PRIMERA.corta}{PRIMERA.modelo ? ': ' + PRIMERA.modelo : ''}</h2>
+      <div class="fs-grid" id="fs-mod-g">
+        {PRIMERA.fotos.map((src) => <img src={src} alt={`Modelo del ${PRIMERA.corta}`} />)}
       </div>
     </section>
 
@@ -99,27 +112,34 @@ const money = (n: number) => '$' + n.toLocaleString('es-AR');
     </div>
 
     <footer class="fs-foot">CIAVA Studio · Nordelta</footer>
-    <a class="fs-sticky" href="#reservar">Reservar · {FECHA_CORTA}</a>
+    <a class="fs-sticky" href="#reservar">Reservar · {textoFechas}</a>
   </div>
 </Layout>
 
-<script is:inline define:vars={{ numero, PRECIO, SENA, FECHA_CORTA, FECHA_ISO }}>
+<script is:inline define:vars={{ numero, FECHAS, SENA }}>
   (function () {
     var n = 3;
+    // Solo las fechas que todavía no pasaron (se apagan a las 23:59 del día anterior a la sesión)
+    var hoy = new Date();
+    var abiertas = FECHAS.map(function (f, i) { return i; }).filter(function (i) { var d = new Date(FECHAS[i].iso); d.setHours(0, 0, 0, 0); return d > hoy; });
+    if (!abiertas.length) abiertas = [FECHAS.length - 1];
+    var sel = abiertas[0];
+    var F = function () { return FECHAS[sel]; };
     var $ = function (id) { return document.getElementById(id); };
     var money = function (v) { return '$' + Math.round(v).toLocaleString('es-AR'); };
     function paint() {
       $('fs-n').textContent = n;
-      $('fs-total').textContent = money(n * PRECIO);
-      $('fs-sena').textContent = money(n * PRECIO * SENA);
+      var P = F().precio;
+      $('fs-total').textContent = money(n * P);
+      $('fs-sena').textContent = money(n * P * SENA);
       var msg = '¡Hola Ciava! Vengo del Flash Sale. Quiero reservar ' + n + (n === 1 ? ' look' : ' looks') +
-        ' para el ' + FECHA_CORTA + ' (total ' + money(n * PRECIO) + ', seña ' + money(n * PRECIO * SENA) + '). Mi marca es: ';
+        ' para el ' + F().corta + ' (total ' + money(n * P) + ', seña ' + money(n * P * SENA) + '). Mi marca es: ';
       $('fs-cta').href = 'https://wa.me/' + numero + '?text=' + encodeURIComponent(msg);
     }
     $('fs-menos').addEventListener('click', function () { if (n > 1) { n--; paint(); } });
     $('fs-mas').addEventListener('click', function () { if (n < 30) { n++; paint(); } });
     $('fs-cta').addEventListener('click', function () {
-      try { if (window.gtag) window.gtag('event', 'flashsale_reserva', { looks: n }); } catch (e) {} try { if (window.fbq) window.fbq('track', 'Lead', { content_name: 'Flash Sale', value: n * PRECIO, currency: 'ARS' }); } catch (e) {}
+      try { if (window.gtag) window.gtag('event', 'flashsale_reserva', { looks: n, fecha: F().corta }); } catch (e) {} try { if (window.fbq) window.fbq('track', 'Lead', { content_name: 'Flash Sale ' + F().corta, value: n * F().precio, currency: 'ARS' }); } catch (e) {}
     });
     $('fs-ig').addEventListener('click', function () { try { if (window.gtag) window.gtag('event', 'flashsale_ig'); } catch (e) {} });
     $('fs-interior').href = 'https://wa.me/' + numero + '?text=' + encodeURIComponent('¡Hola Ciava! Vengo del Flash Sale. Mi marca es del interior, ¿cómo es el envío de las prendas por correo?');
@@ -142,8 +162,29 @@ const money = (n: number) => '$' + n.toLocaleString('es-AR');
     document.querySelectorAll('.wa-wrap a[href*="wa.me"]').forEach(function (a) {
       a.href = 'https://wa.me/' + numero + '?text=' + encodeURIComponent(waMsg);
     });
+    // Fechas: oculta las que pasaron, marca la elegida y cambia modelo y precios
+    var ops = [].slice.call(document.querySelectorAll('.fs-op'));
+    ops.forEach(function (b) {
+      var i = +b.dataset.i;
+      if (abiertas.indexOf(i) < 0) { b.remove(); return; }
+      b.addEventListener('click', function () { sel = i; pick(); });
+    });
+    if (abiertas.length < 2) { var lf = document.querySelector('.fs-label-f'); if (lf) lf.textContent = 'Fecha'; }
+    function pick() {
+      ops.forEach(function (b) { b.setAttribute('aria-checked', +b.dataset.i === sel ? 'true' : 'false'); });
+      var f = F();
+      $('fs-mod-t').textContent = 'Modelo del ' + f.corta + (f.modelo ? ': ' + f.modelo : '');
+      $('fs-mod-g').innerHTML = f.fotos.map(function (src) { return '<img src="' + src + '" alt="Modelo del ' + f.corta + '" />'; }).join('');
+      end = new Date(f.iso); tick();
+      paint();
+    }
+    var abiertasF = abiertas.map(function (i) { return FECHAS[i]; });
+    var minP = Math.min.apply(null, abiertasF.map(function (f) { return f.precio; }));
+    $('fs-price').textContent = (abiertas.length > 1 ? 'Desde ' : '') + money(minP) + ' x look';
+    $('fs-date').innerHTML = (abiertas.length > 1 ? abiertas.length + ' fechas: ' + abiertasF.map(function (f) { return f.corta; }).join(' y ') : F().larga) + ' · <span>Cupos limitados</span>';
+    var st = document.querySelector('.fs-sticky'); if (st) st.textContent = 'Reservar · ' + abiertasF.map(function (f) { return f.corta; }).join(' o ');
     // Cinta que corre arriba
-    var tape = 'FLASH SALE · $' + PRECIO.toLocaleString('es-AR') + ' X LOOK · ' + FECHA_CORTA + ' · CUPOS LIMITADOS · FOTÓGRAFA + MODELO + ESTILISMO · ';
+    var tape = 'FLASH SALE · ' + abiertasF.map(function (f) { return f.corta + ' A $' + f.precio.toLocaleString('es-AR') + ' X LOOK'; }).join(' · ') + ' · CUPOS LIMITADOS · MODELO + ESTILISMO + ESTUDIO · ';
     $('fs-tape').textContent = tape + tape + tape + tape;
     // Flash de cámara sobre el título (al entrar, cada 7 s y al tocar el título)
     var fl = $('fs-flash');
@@ -151,7 +192,7 @@ const money = (n: number) => '$' + n.toLocaleString('es-AR');
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) { setTimeout(shoot, 700); setInterval(shoot, 7000); }
     document.querySelector('.fs-title').addEventListener('click', shoot);
     // Cuenta regresiva
-    var end = new Date(FECHA_ISO);
+    var end = new Date(F().iso);
     function tick() {
       var s = Math.max(0, Math.floor((end - new Date()) / 1000));
       if (!s) { $('fs-cd').style.display = 'none'; return; }
@@ -159,7 +200,7 @@ const money = (n: number) => '$' + n.toLocaleString('es-AR');
       $('fs-cd').innerHTML = '<span class="fs-cd-t">Faltan</span>' + parts.map(function (p) { return '<div><strong>' + String(p[0]).padStart(2, '0') + '</strong><small>' + p[1] + '</small></div>'; }).join('');
     }
     tick(); setInterval(tick, 1000);
-    paint();
+    pick();
   })();
 </script>
 
@@ -173,6 +214,8 @@ const money = (n: number) => '$' + n.toLocaleString('es-AR');
   .fs-cd strong { display: block; font-size: 17px; font-weight: 700; line-height: 1.2; }
   .fs-cd small { font-size: 10px; color: #666; }
   @media (min-width: 900px) { .fs-cd div { min-width: 56px; padding: 6px 10px; } .fs-cd strong { font-size: 22px; } }
+  /* Fotos de la modelo (se cambian con JS al elegir fecha, por eso va global) */
+  .fs-grid img { min-height: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 20%; display: block; background: #fff; }
 </style>
 
 <style>
@@ -227,6 +270,14 @@ const money = (n: number) => '$' + n.toLocaleString('es-AR');
   .fs-counter button { width: 38px; height: 38px; border: 0; border-radius: 999px; background: #c4262e; color: #fff; font-size: 20px; line-height: 1; cursor: pointer; }
   .fs-counter button:hover { background: #a51e25; }
   .fs-counter span { font-size: 24px; font-weight: 700; min-width: 28px; text-align: center; }
+  .fs-label-f { margin: 0 0 8px; }
+  .fs-fechas { display: grid; grid-template-columns: repeat(auto-fit, minmax(0, 1fr)); gap: 8px; margin-bottom: 14px; }
+  .fs-op { font-family: 'Poppins', sans-serif; text-align: left; background: #fff; color: #111; border: 1.5px solid #ccc; border-radius: 12px; padding: 10px 12px; cursor: pointer; display: flex; flex-direction: column; gap: 2px; }
+  .fs-op[aria-checked="true"] { border-color: #c4262e; background: #fdf1f1; box-shadow: 0 0 0 1px #c4262e inset; }
+  .fs-op-d { font-weight: 700; font-size: 16px; text-transform: uppercase; }
+  .fs-op[aria-checked="true"] .fs-op-d { color: #c4262e; }
+  .fs-op-p { font-weight: 600; font-size: 13px; }
+  .fs-op-m { font-size: 12px; color: #666; }
   .fs-rows { margin: 12px 0; border-top: 1px solid #ddd; }
   .fs-rows strong { font-weight: 700; }
   .fs-rows div { display: flex; justify-content: space-between; padding: 8px 0; border-bottom: 1px solid #ddd; font-size: 14px; }
@@ -277,6 +328,7 @@ const money = (n: number) => '$' + n.toLocaleString('es-AR');
     .fs-counter button { width: 46px; height: 46px; font-size: 22px; }
     .fs-counter span { font-size: 30px; }
     .fs-rows div { font-size: 16px; padding: 12px 0; }
+    .fs-op-d { font-size: 18px; } .fs-op-p { font-size: 14px; }
     .fs-cta { font-size: 16px; padding: 17px; }
     .fs-note { font-size: 12px; }
     .fs-modelo { margin: 56px 0 0; }

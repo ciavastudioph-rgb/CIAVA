@@ -16,6 +16,12 @@ const FECHAS = [
     fotos: ['/flash-sale/enero-1.jpg', '/flash-sale/enero-2.jpg', '/flash-sale/enero-3.jpg'] },
 ];
 const SENA = 0.5;          // 50% de seña
+// Mensajes reales de clientas (frases cortas, sacadas de WhatsApp)
+const DICEN = [
+  { texto: 'El material final está increíble. Ya sabíamos que estaba quedando divino, pero esto está tremendo.', quien: 'Marca de indumentaria' },
+  { texto: 'Las fotos, el enfoque, la ropa, todo está soñado. Súper pensada cada toma.', quien: 'Marca de indumentaria' },
+  { texto: 'Transmitieron todo de una manera tan armoniosa y súper profesional. Estoy muy feliz.', quien: 'Mile, de Olivias' },
+];
 // ==================
 const PRIMERA = FECHAS[0];
 const PRECIO = Math.min(...FECHAS.map((f) => f.precio));
@@ -84,9 +90,21 @@ const money = (n: number) => '$' + n.toLocaleString('es-AR');
         <div><span>Total</span><strong id="fs-total"></strong></div>
         <div><span>Seña (50%)</span><strong id="fs-sena"></strong></div>
       </div>
-      <a class="fs-cta" id="fs-cta" href="#" target="_blank" rel="noopener">Reservar por WhatsApp</a>
-      <p class="fs-note">La seña no es reembolsable. El resto se abona el día de la sesión.</p>
+      <a class="fs-cta" id="fs-cta" href="#" target="_blank" rel="noopener">Consultar disponibilidad</a>
+      <p class="fs-note">Te respondemos por WhatsApp. Para confirmar el lugar se deja una seña del 50%; el resto se abona el día de la sesión.</p>
       <a class="fs-interior" id="fs-interior" href="#" target="_blank" rel="noopener">¿Tu marca es del interior? Envío y devolución de prendas por correo →</a>
+    </section>
+
+    <section class="fs-dicen" aria-label="Lo que dicen las marcas">
+      <h2 class="fs-h2">Lo que dicen las marcas</h2>
+      <div class="fs-quotes">
+        {DICEN.map((q) => (
+          <figure class="fs-q">
+            <blockquote>“{q.texto}”</blockquote>
+            <figcaption>{q.quien}</figcaption>
+          </figure>
+        ))}
+      </div>
     </section>
 
     <section class="fs-modelo">
@@ -107,12 +125,12 @@ const money = (n: number) => '$' + n.toLocaleString('es-AR');
         <div class="fs-modal-grid">
           {[1,2,3,4,5,6,7,8].map((n) => <img src={`/flash-sale/resultado-${n}.jpg`} alt="Foto de una producción de CIAVA" loading="lazy" />)}
         </div>
-        <a class="fs-cta fs-modal-cta" href="#reservar" id="fs-modal-cta">Quiero estas fotos · Reservar</a>
+        <a class="fs-cta fs-modal-cta" href="#reservar" id="fs-modal-cta">Quiero estas fotos · Consultar</a>
       </div>
     </div>
 
     <footer class="fs-foot">CIAVA Studio · Nordelta</footer>
-    <a class="fs-sticky" href="#reservar">Reservar · {textoFechas}</a>
+    <a class="fs-sticky" href="#reservar">Consultar · {textoFechas}</a>
   </div>
 </Layout>
 
@@ -132,8 +150,7 @@ const money = (n: number) => '$' + n.toLocaleString('es-AR');
       var P = F().precio;
       $('fs-total').textContent = money(n * P);
       $('fs-sena').textContent = money(n * P * SENA);
-      var msg = '¡Hola Ciava! Vengo del Flash Sale. Quiero reservar ' + n + (n === 1 ? ' look' : ' looks') +
-        ' para el ' + F().corta + ' (total ' + money(n * P) + ', seña ' + money(n * P * SENA) + '). Mi marca es: ';
+      var msg = '¡Hola Ciava! Vengo del Flash Sale. ¿Quedan lugares para el ' + F().corta + '? Serían ' + n + (n === 1 ? ' look.' : ' looks.');
       $('fs-cta').href = 'https://wa.me/' + numero + '?text=' + encodeURIComponent(msg);
     }
     $('fs-menos').addEventListener('click', function () { if (n > 1) { n--; paint(); } });
@@ -182,7 +199,7 @@ const money = (n: number) => '$' + n.toLocaleString('es-AR');
     var minP = Math.min.apply(null, abiertasF.map(function (f) { return f.precio; }));
     $('fs-price').textContent = (abiertas.length > 1 ? 'Desde ' : '') + money(minP) + ' x look';
     $('fs-date').innerHTML = (abiertas.length > 1 ? abiertas.length + ' fechas: ' + abiertasF.map(function (f) { return f.corta; }).join(' y ') : F().larga) + ' · <span>Cupos limitados</span>';
-    var st = document.querySelector('.fs-sticky'); if (st) st.textContent = 'Reservar · ' + abiertasF.map(function (f) { return f.corta; }).join(' o ');
+    var st = document.querySelector('.fs-sticky'); if (st) st.textContent = 'Consultar · ' + abiertasF.map(function (f) { return f.corta; }).join(' o ');
     // Cinta que corre arriba
     var tape = 'FLASH SALE · ' + abiertasF.map(function (f) { return f.corta + ' A $' + f.precio.toLocaleString('es-AR') + ' X LOOK'; }).join(' · ') + ' · CUPOS LIMITADOS · MODELO + ESTILISMO + ESTUDIO · ';
     $('fs-tape').textContent = tape + tape + tape + tape;
@@ -224,6 +241,7 @@ const money = (n: number) => '$' + n.toLocaleString('es-AR');
   .fs-hero { display: contents; }
   .fs-text { order: 1; padding: 18px 16px 0; }
   .fs-box { order: 2; }
+  .fs-dicen { order: 2; }
   .fs-modelo { order: 3; }
   .fs-looks { order: 4; }
   .fs-ig { order: 5; }
@@ -296,6 +314,13 @@ const money = (n: number) => '$' + n.toLocaleString('es-AR');
 
   .fs-modelo { margin: 18px 16px 0; }
   .fs-modelo .fs-h2 { font-size: 18px; }
+  .fs-dicen { margin: 18px 0 0; }
+  .fs-dicen .fs-h2 { margin: 0 16px 10px; }
+  .fs-quotes { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 16px; padding: 0 16px 4px; scrollbar-width: none; }
+  .fs-quotes::-webkit-scrollbar { display: none; }
+  .fs-q { flex: 0 0 78%; scroll-snap-align: start; margin: 0; background: #fff; border-left: 3px solid #c4262e; padding: 14px 16px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px; }
+  .fs-q blockquote { margin: 0; font-size: 14px; line-height: 1.45; font-weight: 400; color: #111; }
+  .fs-q figcaption { font-size: 12px; font-weight: 600; color: #c4262e; text-transform: uppercase; letter-spacing: .04em; }
   .fs-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; height: 150px; }
 
   .fs-ig { display: block; margin: 18px 16px 0; text-align: center; border: 1.5px solid #c4262e; color: #c4262e; border-radius: 999px; padding: 12px 16px; font-weight: 600; font-size: 13px; text-decoration: none; }
@@ -310,7 +335,11 @@ const money = (n: number) => '$' + n.toLocaleString('es-AR');
     .fs-text { grid-column: 1; padding: 0; }
     .fs-tape { grid-column: 1 / -1; margin: -48px -40px 40px; font-size: 13px; padding: 9px 0; }
     .fs-box { grid-column: 2; margin: 0; padding: 32px; }
-    .fs-modelo, .fs-looks, .fs-ig, .fs-foot { grid-column: 1 / -1; }
+    .fs-modelo, .fs-looks, .fs-ig, .fs-foot, .fs-dicen { grid-column: 1 / -1; }
+    .fs-dicen { margin: 48px 0 0; }
+    .fs-dicen .fs-h2 { margin: 0 0 16px; font-size: 24px; }
+    .fs-quotes { display: grid; grid-template-columns: repeat(3, 1fr); padding: 0; overflow: visible; }
+    .fs-q blockquote { font-size: 15px; }
     .fs-brand { font-size: 13px; margin-bottom: 18px; }
     .fs .fs-title { font-size: 96px; line-height: .95; }
     .fs-br { display: inline; }

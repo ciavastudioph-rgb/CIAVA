@@ -15,8 +15,8 @@ import settings from '../data/settings.json';
 
 const numero = (settings.contact.whatsapp || '').replace(/[^\d]/g, '');
 const waLink = (msg: string) => `https://wa.me/${numero}?text=${encodeURIComponent(msg)}`;
-const linkCotizar = waLink('¡Hola Ciava! Quiero cotizar una sesión personalizada para mi marca');
-const linkReel = waLink('¡Hola Ciava! Para mi sesión personalizada, quiero sumar un reel editado');
+const linkCotizar = waLink('¡Hola Ciava! Vengo de la web. Quiero cotizar una sesión personalizada para mi marca');
+const linkReel = waLink('¡Hola Ciava! Vengo de la web. Para mi sesión personalizada, quiero sumar un reel editado');
 
 // Fotos de ejemplo de la portada + la galería (todas las que haya en esta carpeta)
 const fotosGlob = import.meta.glob<{ default: ImageMetadata }>(
@@ -314,7 +314,7 @@ const duracion = Math.max(45, muestras.length * 7);
         var looks = Number(out.textContent) || 1;
         var horas = horasTexto(looks);
         horasEl.textContent = horas;
-        var msg = '¡Hola Ciava! Quiero una producción personalizada para mi marca\n\n' +
+        var msg = '¡Hola Ciava! Vengo de la web. Quiero una producción personalizada para mi marca\n\n' +
           'Looks que me gustaría hacer: ' + looks + '\n' +
           'Duración estimada: ' + horas + '\n\n' +
           '¿Me ayudan a elegir la modelo que mejor se adapte a mi marca?';

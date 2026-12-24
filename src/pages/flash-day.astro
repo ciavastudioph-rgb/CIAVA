@@ -18,8 +18,14 @@ import settings from '../data/settings.json';
 
 const numero = (settings.contact.whatsapp || '').replace(/[^\d]/g, '');
 const waLink = (msg: string) => `https://wa.me/${numero}?text=${encodeURIComponent(msg)}`;
-const linkPersonalizado = waLink('¡Hola Ciava! Quiero algo personalizado para mi marca, ¿me cotizan?');
-const linkAvisame = waLink('¡Hola Ciava! Quiero que me avisen cuando haya nuevas fechas de Flash Day');
+const linkPersonalizado = waLink('¡Hola Ciava! Vengo de la web. Quiero algo personalizado para mi marca, ¿me cotizan?');
+// Mensajes reales de clientas (los mismos que en flash-sale.astro)
+const DICEN = [
+  { texto: 'El material final está increíble. Ya sabíamos que estaba quedando divino, pero esto está tremendo.', quien: 'Marca de indumentaria' },
+  { texto: 'Las fotos, el enfoque, la ropa, todo está soñado. Súper pensada cada toma.', quien: 'Marca de indumentaria' },
+  { texto: 'Transmitieron todo de una manera tan armoniosa y súper profesional. Estoy muy feliz.', quien: 'Mile, de Olivias' },
+];
+const linkAvisame = waLink('¡Hola Ciava! Vengo de la web. Quiero que me avisen cuando haya nuevas fechas de Flash Day');
 
 const portadas = import.meta.glob<{ default: ImageMetadata }>(
   '/src/assets/images/flashday/*.{jpg,jpeg,png,webp,JPG,JPEG,PNG,WEBP}',
@@ -165,6 +171,19 @@ const datosCliente = {
         </div>
       </section>
     )}
+
+    <!-- TESTIMONIOS -->
+    <section class="fdp-section" aria-label="Lo que dicen las marcas">
+      <h2 class="fdp-h2">LO QUE DICEN LAS MARCAS</h2>
+      <div class="fdp-dicen">
+        {DICEN.map((q) => (
+          <figure>
+            <blockquote>“{q.texto}”</blockquote>
+            <figcaption>{q.quien}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </section>
 
     <!-- PRÓXIMAS FECHAS -->
     <section id="fechas" class="fdp-section fdp-fechas">
@@ -537,6 +556,12 @@ const datosCliente = {
   .fdp-opc { font-weight: 400; letter-spacing: .04em; color: #777777; }
 
   /* Carrusel marcas */
+  .fdp-dicen { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 24px; }
+  .fdp-dicen figure { margin: 0; background: #f6f6f6; border-radius: 20px; padding: 24px 22px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
+  .fdp-dicen blockquote { margin: 0; font-size: 15px; line-height: 1.55; color: #111111; }
+  .fdp-dicen figcaption { font-size: 13px; color: #666666; }
+  @media (max-width: 767px) { .fdp-dicen { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 82%; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; } .fdp-dicen figure { scroll-snap-align: start; } }
+
   .fdp-marcas { padding: 72px 0 8px; overflow: hidden; }
   .fdp-marcas .fdp-sub { margin-bottom: 28px; }
   .fdp-marquee { overflow: hidden; -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
@@ -631,7 +656,7 @@ const datosCliente = {
         var base = porLook ? porLook * looks : null;
         var total = base === null ? 'A confirmar' : (quiereReel && ex.precio ? fmt(base + ex.precio) : fmt(base) + (quiereReel ? ' + reel' : ''));
         form.querySelector('[data-total]').textContent = total;
-        var msg = '¡Hola Ciava! Quiero reservar mi lugar en el Flash Day\n\n' +
+        var msg = '¡Hola Ciava! Vengo de la web. Quiero reservar mi lugar en el Flash Day\n\n' +
           'Fecha: ' + j.texto + (j.horario ? ' (' + j.horario + ')' : '') + '\n' +
           'Modelo: ' + j.modelo + '\n' +
           'Pack: ' + (pack.nombre || '') + '\n' +

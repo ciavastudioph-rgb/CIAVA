@@ -6,7 +6,7 @@
 import settings from '../data/settings.json';
 
 const { contact } = settings;
-const whatsappUrl = `https://wa.me/${contact.whatsapp}`;
+const whatsappUrl = `https://wa.me/${(contact.whatsapp || '').replace(/[^\d]/g, '')}?text=${encodeURIComponent('¡Hola Ciava! Vengo de la web. Quería hacerles una consulta')}`;
 ---
 
 <section id="contact" class="bg-ciava-black py-20 sm:py-28 md:py-36 lg:py-44 px-4 sm:px-6">

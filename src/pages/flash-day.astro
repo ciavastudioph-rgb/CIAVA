@@ -21,9 +21,10 @@ const waLink = (msg: string) => `https://wa.me/${numero}?text=${encodeURICompone
 const linkPersonalizado = waLink('¡Hola Ciava! Vengo de la web. Quiero algo personalizado para mi marca, ¿me cotizan?');
 // Mensajes reales de clientas (los mismos que en flash-sale.astro)
 const DICEN = [
-  { texto: 'El material final está increíble. Ya sabíamos que estaba quedando divino, pero esto está tremendo.', quien: 'Marca de indumentaria' },
-  { texto: 'Las fotos, el enfoque, la ropa, todo está soñado. Súper pensada cada toma.', quien: 'Marca de indumentaria' },
-  { texto: 'Transmitieron todo de una manera tan armoniosa y súper profesional. Estoy muy feliz.', quien: 'Mile, de Olivias' },
+  { texto: 'El material final está increíble. Ya sabíamos que estaba quedando divino pero ¿esto? Esto está tremendo.', quien: 'Marca de indumentaria' },
+  { texto: 'Las fotos, el enfoque, la ropa, ¡todo está soñado! Súper pensada cada toma. La verdad que esta mujer es increíble el trabajo que hace.', quien: 'Marca de indumentaria' },
+  { texto: '…poder transmitir todo de una manera tan armoniosa y súper profesional. Estoy MUY FELIZ.', quien: 'Mile, de Olivias' },
+  { texto: '¡Hola! Están divinas las fotos 😍 Muchas gracias 🙌🏼', quien: 'Clienta de Ciava' },
 ];
 const linkAvisame = waLink('¡Hola Ciava! Vengo de la web. Quiero que me avisen cuando haya nuevas fechas de Flash Day');
 
@@ -556,7 +557,7 @@ const datosCliente = {
   .fdp-opc { font-weight: 400; letter-spacing: .04em; color: #777777; }
 
   /* Carrusel marcas */
-  .fdp-dicen { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 24px; }
+  .fdp-dicen { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-top: 24px; }
   .fdp-dicen figure { margin: 0; background: #f6f6f6; border-radius: 20px; padding: 24px 22px; display: flex; flex-direction: column; justify-content: space-between; gap: 16px; }
   .fdp-dicen blockquote { margin: 0; font-size: 15px; line-height: 1.55; color: #111111; }
   .fdp-dicen figcaption { font-size: 13px; color: #666666; }
